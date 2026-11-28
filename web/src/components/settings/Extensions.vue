@@ -21,6 +21,50 @@ const auditEvents = ref([])
 const auditLoading = ref(false)
 const auditAction = ref('')
 const auditId = ref('')
+const dialog = reactive({
+  open: false,
+  title: '',
+  message: '',
+  details: [],
+  danger: false,
+  confirmLabel: '确认',
+  input: false,
+  inputLabel: '',
+  inputValue: '',
+  inputError: '',
+})
+let dialogResolve = null
+
+function askDialog(opts) {
+  return new Promise((resolve) => {
+    dialog.title = opts.title || '确认'
+    dialog.message = opts.message || ''
+    dialog.details = opts.details || []
+    dialog.danger = !!opts.danger
+    dialog.confirmLabel = opts.confirmLabel || '确认'
+    dialog.input = !!opts.input
+    dialog.inputLabel = opts.inputLabel || ''
+    dialog.inputValue = ''
+    dialog.inputError = ''
+    dialog.open = true
+    dialogResolve = resolve
+  })
+}
+
+function closeDialog(value) {
+  dialog.open = false
+  const resolve = dialogResolve
+  dialogResolve = null
+  if (resolve) resolve(value)
+}
+
+function confirmDialog() {
+  if (dialog.input && !dialog.inputValue.trim()) {
+    dialog.inputError = '请输入内容'
+    return
+  }
+  closeDialog(dialog.input ? dialog.inputValue.trim() : true)
+}
 
 const editing = ref('')
 const form = reactive({ name: '', urls: '', trust: 'trusted', public_key: '', priority: 0, enabled: true })
@@ -40,6 +84,7 @@ async function load() {
   loading.value = true
   try {
     data.value = await api.extensions()
+    window.dispatchEvent(new CustomEvent('rc-extensions-changed'))
   } catch (e) {
     flash(e.message || String(e), false)
   } finally {
@@ -65,20 +110,47 @@ async function install(item) {
   const impacts = (item.integration && item.integration.impacts || []).join('、')
   const perms = (item.permissions || []).join('、')
   const highRisk = (item.permissions || []).some((p) => ['http.response.register', 'api.routes.register', 'filesystem.write', 'shell.exec'].includes(p))
-  const msg = integrated
-    ? `安装「${item.name}」会影响面板主体：${impacts || '未声明影响点'}。\n权限：${perms || '无'}\n继续？`
-    : `安装「${item.name}」？\n权限：${perms || '无'}`
-  if (!confirm(msg)) return
-  let confirmText = ''
-  if (highRisk) {
-    confirmText = prompt(`该扩展申请高风险权限：${perms}\n输入扩展 ID「${item.id}」确认：`) || ''
-    if (confirmText !== item.id) return flash('高风险权限确认未通过', false)
+  const accepted = await askDialog({
+    title: integrated ? '安装集成扩展' : '安装扩展',
+    message: integrated
+      ? `「${item.name}」会影响面板主体：${impacts || '未声明影响点'}。`
+      : `确认安装「${item.name}」？`,
+    details: [
+      `版本：${item.version}`,
+      `来源：${item.source_id || '-'}`,
+      `权限：${perms || '无'}`,
+    ],
+    input: highRisk,
+    inputLabel: highRisk ? `高风险权限，请输入扩展 ID「${item.id}」确认` : '',
+    confirmLabel: '安装',
+  })
+  if (!accepted) return
+  if (highRisk && accepted !== item.id) {
+    return flash('高风险权限确认未通过', false)
   }
   busy.value = 'install:' + item.id
   try {
-    await api.extensionInstall(item.id, item.version, true, confirmText)
+    await api.extensionInstall(item.id, item.version, true, highRisk ? accepted : '')
     await load()
     flash(`已安装 ${item.name}`)
+  } catch (e) {
+    flash(e.message || String(e), false)
+  } finally {
+    busy.value = ''
+  }
+}
+
+function isSidecar(rec) {
+  return rec.runtime && rec.runtime.type === 'sidecar'
+}
+
+async function startStop(rec) {
+  busy.value = 'runtime:' + rec.id
+  try {
+    if (rec.running) await api.extensionStop(rec.id)
+    else await api.extensionStart(rec.id)
+    await load()
+    flash(rec.running ? '扩展已停止' : '扩展已启动')
   } catch (e) {
     flash(e.message || String(e), false)
   } finally {
@@ -100,7 +172,14 @@ async function toggle(rec) {
 }
 
 async function remove(rec) {
-  if (!confirm(`卸载「${rec.name}」？`)) return
+  const accepted = await askDialog({
+    title: '卸载扩展',
+    message: `确认卸载「${rec.name}」？`,
+    details: ['会删除该扩展全部版本目录，配置保留。'],
+    danger: true,
+    confirmLabel: '卸载',
+  })
+  if (!accepted) return
   busy.value = 'remove:' + rec.id
   try {
     await api.extensionRemove(rec.id)
@@ -114,7 +193,13 @@ async function remove(rec) {
 }
 
 async function rollback(rec) {
-  if (!confirm(`回滚「${rec.name}」到 ${rec.previous}？`)) return
+  const accepted = await askDialog({
+    title: '回滚扩展',
+    message: `回滚「${rec.name}」到 ${rec.previous}？`,
+    details: ['当前版本会保留，可再次回滚。'],
+    confirmLabel: '回滚',
+  })
+  if (!accepted) return
   busy.value = 'rollback:' + rec.id
   try {
     await api.extensionRollback(rec.id)
@@ -280,7 +365,14 @@ async function refreshSource(s) {
 
 async function deleteSource(s) {
   if (s.id === 'official') return
-  if (!confirm(`删除来源「${s.name}」？`)) return
+  const accepted = await askDialog({
+    title: '删除扩展来源',
+    message: `确认删除来源「${s.name}」？`,
+    details: [s.urls.join('、')],
+    danger: true,
+    confirmLabel: '删除',
+  })
+  if (!accepted) return
   busy.value = 'source:' + s.id
   try {
     await api.extensionSourceDelete(s.id)
@@ -350,6 +442,7 @@ onMounted(load)
             {{ rec.name || rec.id }}
             <span class="badge" :class="modeClass(rec)">{{ modeLabel(rec) }}</span>
             <span v-if="!rec.enabled" class="badge muted">已停用</span>
+            <span v-if="isSidecar(rec)" class="badge" :class="rec.running ? 'ok' : 'warn'">{{ rec.running ? '运行中' : '已停止' }}</span>
           </div>
           <div class="ext-desc">{{ rec.summary || rec.id }} · v{{ rec.version }} · {{ rec.source_id }}</div>
           <div class="ext-meta">
@@ -366,6 +459,7 @@ onMounted(load)
           <select v-if="sources.length > 1" class="select" :value="rec.source_id" @change="pin(rec, $event.target.value)">
             <option v-for="s in sources" :key="s.id" :value="s.id">{{ s.id }}</option>
           </select>
+          <button v-if="isSidecar(rec)" class="btn btn-sm" :disabled="!!busy" @click="startStop(rec)">{{ rec.running ? '停止' : '启动' }}</button>
           <button class="btn btn-sm" :disabled="!!busy" @click="toggle(rec)">{{ rec.enabled ? '停用' : '启用' }}</button>
           <button class="btn btn-sm btn-danger" :disabled="!!busy" @click="remove(rec)">卸载</button>
         </div>
@@ -487,6 +581,34 @@ onMounted(load)
         </div>
       </div>
     </div>
+    <div v-if="dialog.open" class="ext-modal" @click.self="closeDialog(false)">
+      <div class="ext-modal-box ext-dialog-box">
+        <div class="ext-title">
+          {{ dialog.title }}
+          <span style="margin-left:auto"><button class="btn btn-sm" @click="closeDialog(false)">取消</button></span>
+        </div>
+        <p v-if="dialog.message" class="ext-dialog-msg">{{ dialog.message }}</p>
+        <div v-if="dialog.details.length" class="ext-dialog-details">
+          <div v-for="(line, i) in dialog.details" :key="i">{{ line }}</div>
+        </div>
+        <div v-if="dialog.input" class="ext-dialog-input">
+          <label>{{ dialog.inputLabel }}</label>
+          <input
+            v-model="dialog.inputValue"
+            class="input"
+            autofocus
+            @keyup.enter="confirmDialog"
+          />
+          <div v-if="dialog.inputError" class="error">{{ dialog.inputError }}</div>
+        </div>
+        <div class="flex" style="justify-content:flex-end;gap:8px;margin-top:14px;">
+          <button class="btn btn-sm" @click="closeDialog(false)">取消</button>
+          <button class="btn btn-sm" :class="dialog.danger ? 'btn-danger' : 'btn-primary'" @click="confirmDialog">
+            {{ dialog.confirmLabel }}
+          </button>
+        </div>
+      </div>
+    </div>
     <div v-if="configOpen" class="ext-modal" @click.self="configOpen = false">
       <div class="ext-modal-box">
         <div class="ext-title">
@@ -554,6 +676,12 @@ onMounted(load)
 .mono { font-family: var(--mono, monospace); }
 .ext-modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .ext-modal-box { width: min(760px, 100%); max-height: 80vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); padding: 14px; }
+.ext-dialog-box { width: min(520px, 100%); }
+.ext-dialog-msg { margin: 12px 0 0; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.ext-dialog-details { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; color: var(--text-muted); font-size: 12px; line-height: 1.8; }
+.ext-dialog-input { margin-top: 12px; }
+.ext-dialog-input label { display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 6px; }
+.ext-dialog-input input { width: 100%; }
 .ext-catalog { margin-top: 10px; }
 .ext-code-row { display: grid; grid-template-columns: 170px 1fr 80px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
 .ext-code-row code { color: var(--accent); }

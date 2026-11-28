@@ -126,12 +126,16 @@ onMounted(() => {
   loadSearchIndex()
   loadNotices()
   loadExtensionNav()
+  window.addEventListener('rc-extensions-changed', loadExtensionNav)
   noticeTimer = setInterval(loadNotices, 30000)
   api.panelVersion()
     .then((d) => { appVer.value = (d && d.version) || '' })
     .catch(() => { /* 取不到就显示占位，不阻塞侧栏 */ })
 })
-onUnmounted(() => { if (noticeTimer) clearInterval(noticeTimer) })
+onUnmounted(() => {
+  if (noticeTimer) clearInterval(noticeTimer)
+  window.removeEventListener('rc-extensions-changed', loadExtensionNav)
+})
 
 async function onLogout() {
   await auth.logout()

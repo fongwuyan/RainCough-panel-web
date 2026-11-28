@@ -96,6 +96,7 @@ type extensionRecord struct {
 	Permissions  []string             `json:"permissions"`
 	InstalledAt  int64                `json:"installed_at"`
 	Enabled      bool                 `json:"enabled"`
+	Running      bool                 `json:"running"`
 	Dir          string               `json:"dir"`
 	Runtime      map[string]any       `json:"runtime,omitempty"`
 	Contributes  map[string]any       `json:"contributes,omitempty"`
@@ -289,6 +290,11 @@ func (m *extensionManager) installed() []extensionRecord {
 	defer m.mu.RUnlock()
 	out := make([]extensionRecord, 0, len(m.state.Active))
 	for _, v := range m.state.Active {
+		if runtimeType(v) == "sidecar" {
+			v.Running = m.sidecarPort(v.ID) > 0
+		} else {
+			v.Running = v.Enabled
+		}
 		out = append(out, v)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
