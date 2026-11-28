@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "response-codes",
   "name": "响应码",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "system",
   "integration": {
     "mode": "integrated",
