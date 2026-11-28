@@ -955,3 +955,25 @@ h3 { font-size: 14px; font-weight: 700; }
 :root[data-theme="yuluo"] .plugin-mount[data-plugin="laizhangtu"] .card { padding: 8px; }
 :root[data-theme="yuluo"] .plugin-mount[data-plugin="laizhangtu"] .card img { border-radius: 10px; }
 :root[data-theme="yuluo"] .plugin-mount[data-plugin="laizhangtu"] .hint { color: rgba(255, 255, 255, 0.7); }
+
+/* floating window theme: light white / dark black / yuluo transparent */
+:root:not([data-theme="dark"]):not([data-theme="yuluo"]) .modal,
+:root:not([data-theme="dark"]):not([data-theme="yuluo"]) .asset-modal,
+:root:not([data-theme="dark"]):not([data-theme="yuluo"]) .ph-modal,
+:root:not([data-theme="dark"]):not([data-theme="yuluo"]) .rcq-sheet {
+  background: #fff;
+}
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .asset-modal,
+:root[data-theme="dark"] .ph-modal,
+:root[data-theme="dark"] .rcq-sheet {
+  background: #050505;
+}
+:root[data-theme="yuluo"] .modal,
+:root[data-theme="yuluo"] .asset-modal,
+:root[data-theme="yuluo"] .ph-modal,
+:root[data-theme="yuluo"] .rcq-sheet {
+  background: transparent;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}

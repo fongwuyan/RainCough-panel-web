@@ -675,7 +675,9 @@ onMounted(load)
 .flex { display: flex; align-items: center; }
 .mono { font-family: var(--mono, monospace); }
 .ext-modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 20px; }
-.ext-modal-box { width: min(760px, 100%); max-height: 80vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); padding: 14px; }
+.ext-modal-box { width: min(760px, 100%); max-height: 80vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--text); padding: 14px; }
+:global(:root[data-theme="dark"]) .ext-modal-box { background: #050505; color: #f5f5f5; }
+:global(:root[data-theme="yuluo"]) .ext-modal-box { background: transparent; color: #fff; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
 .ext-dialog-box { width: min(520px, 100%); }
 .ext-dialog-msg { margin: 12px 0 0; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .ext-dialog-details { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; color: var(--text-muted); font-size: 12px; line-height: 1.8; }
@@ -685,6 +687,8 @@ onMounted(load)
 .ext-catalog { margin-top: 10px; }
 .ext-code-row { display: grid; grid-template-columns: 170px 1fr 80px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
 .ext-code-row code { color: var(--accent); }
-.ext-ui-box { width: min(1100px, 100%); height: 80vh; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); padding: 10px; display: flex; flex-direction: column; }
+.ext-ui-box { width: min(1100px, 100%); height: 80vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--text); padding: 10px; display: flex; flex-direction: column; }
+:global(:root[data-theme="dark"]) .ext-ui-box { background: #050505; color: #f5f5f5; }
+:global(:root[data-theme="yuluo"]) .ext-ui-box { background: transparent; color: #fff; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
 .ext-ui-frame { width: 100%; flex: 1; border: 0; background: #111; margin-top: 8px; border-radius: 8px; }
 </style>
