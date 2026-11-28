@@ -7,6 +7,7 @@ import HealthPanel from '../health/Health.vue'
 import AuditPanel from '../audit/Audit.vue'
 import PluginConfigPanel from './PluginConfig.vue'
 import ExtensionsPanel from './Extensions.vue'
+import ResponseCodesPanel from './ResponseCodes.vue'
 import SecretsPanel from './Secrets.vue'
 import BackupPanel from './Backup.vue'
 import SchedulesPanel from './Schedules.vue'
@@ -236,6 +237,7 @@ const NAV_GROUPS = [
       { key: 'panel', label: '面板信息', desc: '版本与运行状态' },
       { key: 'maint', label: '维护', desc: '数据清理' },
       { key: 'extensions', label: '扩展', desc: '官方/签名扩展' },
+  { key: 'response-codes', label: '响应码', desc: '内置码表 / 插件注册' },
     ],
   },
   {
@@ -619,6 +621,7 @@ const NAV_GROUPS = [
         </div>
 
         <div v-else-if="active === 'extensions'" class="st-embed"><ExtensionsPanel /></div>
+    <div v-else-if="active === 'response-codes'" class="st-embed"><ResponseCodesPanel /></div>
         <div v-else-if="active === 'health'" class="st-embed"><HealthPanel /></div>
         <div v-else-if="active === 'audit'" class="st-embed"><AuditPanel /></div>
         <div v-else-if="active === 'plugin-config'" class="st-embed"><PluginConfigPanel /></div>

@@ -363,6 +363,8 @@ export const api = {
   extensionConfig: (id) => req('GET', `/api/extensions/${encodeURIComponent(id)}/config`),
   extensionConfigSave: (id, config) => req('POST', `/api/extensions/${encodeURIComponent(id)}/config`, config),
   extensionAudit: (limit, action, id) => req('GET', `/api/extensions/audit?limit=${limit || 100}&action=${encodeURIComponent(action || '')}&id=${encodeURIComponent(id || '')}`),
+  responseCodesCatalog: () => req('GET', '/api/response-codes/catalog'),
+  responseCodeRegister: (payload) => req('POST', '/api/response-codes/register', payload),
   extensionSources: () => req('GET', '/api/extensions/sources'),
   extensionSourceCreate: (source) => req('POST', '/api/extensions/sources', source),
   extensionSourceUpdate: (id, source) => req('PUT', `/api/extensions/sources/${encodeURIComponent(id)}`, source),

@@ -492,6 +492,7 @@ func (s *server) routes(mux *http.ServeMux) {
 	mux.HandleFunc("/api/extensions", s.handleExtensions)
 	mux.HandleFunc("/api/extensions/", s.handleExtensionSub)
 	mux.HandleFunc("/api/ext/", s.ext.handleProxy)
+	mux.HandleFunc("/api/response-codes/", s.handleResponseCodes)
 	mux.HandleFunc("/api/response-codes/core", s.handleCoreResponseCodes)
 	// 运行时能力(支持哪些语言 / 各解释器是否就绪)。前端据此判断"语言是否受支持",
 	// 不再自己硬编码白名单 —— 两处各写一份必然脱节(曾导致 JMComic 被误标"不兼容 v6")。

@@ -241,40 +241,12 @@ func (m *extensionManager) reloadActive() {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.codes = nil
-	m.state.CatalogVersion = ""
-	for id, rec := range m.state.Active {
-		if !rec.Enabled || rec.ID != "response-codes" {
-			continue
-		}
-		if !extensionHas(rec, "response_codes.read", "response_codes") {
-			continue
-		}
-		b, err := os.ReadFile(filepath.Join(rec.Dir, "codes", "core.json"))
-		if err != nil {
-			continue
-		}
-		var cat struct {
-			Schema         int               `json:"schema"`
-			CatalogVersion string            `json:"catalog_version"`
-			Codes          []responseCodeDef `json:"codes"`
-		}
-		if json.Unmarshal(b, &cat) != nil {
-			continue
-		}
-		m.codes = cat.Codes
-		m.state.CatalogVersion = cat.CatalogVersion
-		rec.CatalogVersion = cat.CatalogVersion
-		m.state.Active[id] = rec
-	}
+	// 响应码目录属于面板主体，不再依赖已安装扩展。
+	m.state.CatalogVersion = coreCatalogVersion()
 }
 
 func (m *extensionManager) catalogVersion() string {
-	m.mu.RLock()
-	defer m.mu.RUnlock()
-	if m.state.CatalogVersion == "" {
-		return "core-min"
-	}
-	return m.state.CatalogVersion
+	return coreCatalogVersion()
 }
 
 func (m *extensionManager) sources() []extensionSource {

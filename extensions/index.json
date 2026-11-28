@@ -5,40 +5,6 @@
   "key_id": "official-2026",
   "extensions": [
     {
-      "id": "response-codes",
-      "name": "响应码",
-      "version": "1.0.1",
-      "kind": "catalog",
-      "summary": "面板/插件响应码目录与设置页",
-      "description": "面板/插件响应码目录与设置页",
-      "panel_min": "1.0.3",
-      "panel_max": "1.0.x",
-      "size": 5816,
-      "sha256": "87d72d4f94f501807eb77235c7a414100639ee42149b7d5d646a4cd6a733701a",
-      "package": "packages/response-codes-1.0.1.zip",
-      "package_url": "",
-      "published_at": 1795869000,
-      "permissions": [
-        "response_codes.read",
-        "settings.page.register",
-        "http.response.register"
-      ],
-      "integration": {
-        "mode": "integrated",
-        "impacts": [
-          "ui.settings",
-          "http.response"
-        ]
-      },
-      "runtime": {
-        "type": "declarative"
-      },
-      "capabilities": [
-        "response_codes",
-        "settings.page"
-      ]
-    },
-    {
       "id": "runtime-inspector",
       "name": "运行时检查",
       "version": "1.0.0",

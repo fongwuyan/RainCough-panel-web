@@ -463,22 +463,11 @@ func filepathClean(p string) string {
 }
 
 func (s *server) handleExtensionResponseCatalog(w http.ResponseWriter, r *http.Request) {
-	s.ext.mu.RLock()
-	codes := append([]responseCodeDef(nil), s.ext.codes...)
-	version := s.ext.state.CatalogVersion
-	s.ext.mu.RUnlock()
-	if len(codes) == 0 {
-		codes = minimalResponseCodes()
-		version = "core-min"
-	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"ok": true, "code": "RC-OK-000", "catalog_version": version,
-		"codes": codes,
-	})
+	s.writeResponseCodeCatalog(w)
 }
 
 func (s *server) handleCoreResponseCodes(w http.ResponseWriter, r *http.Request) {
-	s.handleExtensionResponseCatalog(w, r)
+	s.writeResponseCodeCatalog(w)
 }
 
 func minimalResponseCodes() []responseCodeDef {
