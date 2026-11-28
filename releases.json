@@ -3,9 +3,9 @@
     {
       "version": "1.0.3",
       "tag": "v1.0.3",
-      "size_bytes": 4478347,
-      "md5": "24b5660f01b68e7b8bd964d306411932",
-      "sha256": "c040befa697e0a7f58f0c60d597601b21884a7a84890480fa98aaced955950ed",
+      "size_bytes": 4479007,
+      "md5": "7563557551771193f602d8d6851baf2d",
+      "sha256": "5174f8f565794653aa927bdd9960d12179437a204cd3bb2e6433af25e26b6f32",
       "asset": "raincough-linux-x86_64-1.0.3.tar.gz",
       "install_command": "curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/fongwuyan/RainCough-panel-web/v1.0.3/install.sh | bash"
     },
