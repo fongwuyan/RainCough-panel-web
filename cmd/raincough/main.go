@@ -37,6 +37,7 @@ type server struct {
 	cfg *config.Config
 	sd  *shared.Shared
 	sup *supervisor.Supervisor
+	ext *extensionManager
 }
 
 // globalPX 接口库 v4 运行时(插件自注册/接口总线/健康诊断)。
@@ -336,6 +337,7 @@ func main() {
 	globalWSH.Start(sysMon)
 
 	s := &server{cfg: cfg, sd: sd, sup: globalSUP}
+	s.ext = newExtensionManager(s)
 	s.startScheduler()
 	// 上次更新已应用且当前就跑在那个版本上 → 重启已生效, 清掉"待重启"标记。
 	// 不做这件事的话, 外部 systemctl restart / 掉电重启后前端会永远提示"待重启"。
@@ -361,7 +363,7 @@ func main() {
 
 	httpServer := &http.Server{
 		Addr:              fmt.Sprintf("0.0.0.0:%d", *port),
-		Handler:           authMgr.Middleware(mux),
+		Handler:           s.ext.wrap(authMgr.Middleware(mux)),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	if cfg.HTTPReadTimeout > 0 {
@@ -381,6 +383,9 @@ func main() {
 	go func() {
 		<-sig
 		close(taskCleanupStop)
+		if s.ext != nil {
+			s.ext.stopAll()
+		}
 		if globalWSH != nil {
 			globalWSH.Stop()
 		}
@@ -484,6 +489,10 @@ func (s *server) routes(mux *http.ServeMux) {
 	// ---- 插件 ----
 	mux.HandleFunc("/api/plugins", s.handlePlugins)        // 列表
 	mux.HandleFunc("/api/plugins/rescan", s.handlePlugins) // 重新扫描插件目录
+	mux.HandleFunc("/api/extensions", s.handleExtensions)
+	mux.HandleFunc("/api/extensions/", s.handleExtensionSub)
+	mux.HandleFunc("/api/ext/", s.ext.handleProxy)
+	mux.HandleFunc("/api/response-codes/core", s.handleCoreResponseCodes)
 	// 运行时能力(支持哪些语言 / 各解释器是否就绪)。前端据此判断"语言是否受支持",
 	// 不再自己硬编码白名单 —— 两处各写一份必然脱节(曾导致 JMComic 被误标"不兼容 v6")。
 	mux.HandleFunc("/api/plugins/runtime", s.handlePluginsRuntime)
@@ -792,6 +801,12 @@ func serveStatic(w http.ResponseWriter, r *http.Request, webDir string) {
 
 func writeJSON(w http.ResponseWriter, code int, v interface{}) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	// 业务响应里带 code 时优先用作响应头；外层中间件不再覆盖。
+	if m, ok := v.(map[string]any); ok {
+		if c, ok := m["code"].(string); ok && strings.HasPrefix(c, "RC-") {
+			w.Header().Set("X-RC-Code", c)
+		}
+	}
 	w.WriteHeader(code)
 	_ = json.NewEncoder(w).Encode(v)
 }

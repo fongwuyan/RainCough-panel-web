@@ -4,6 +4,50 @@
 每个版本一个 git tag（`vX.Y.Z`），并发布同名 Release，资产为 `raincough-linux-x86_64-<版本>.tar.gz`。
 每个版本有独立安装命令（见 README / releases.json）。
 
+## v1.0.3 — 2026-11-28
+
+**主题：扩展系统**
+
+### 新增：设置 → 扩展
+
+- 扩展源：官方源、官方镜像、自定义签名源，支持新增/编辑/删除/测试/刷新
+- 扩展安装：declarative、frontend iframe、sidecar 三种运行时
+- 扩展集成：isolated 与 integrated，影响点 `ui.settings`、`ui.nav`、`ui.home`、`ui.theme`、`http.response`
+- 扩展管理：启用/停用/卸载/更新/回滚/来源固定
+- 扩展配置持久化：`data/extensions/config/<id>.json`
+- 扩展审计：安装、卸载、启停、回滚、来源固定，支持筛选与 JSON 导出
+- 高风险权限二次确认：`http.response.register`、`api.routes.register`、`filesystem.write`、`shell.exec`
+
+### 新增：官方扩展
+
+- `response-codes 1.0.1`：250 个响应码，目录版本 `2026.11.28.2`
+- `runtime-inspector 1.0.0`：frontend + sidecar 示例扩展
+
+扩展发布在面板仓 `extensions` 分支：
+
+```text
+https://github.com/fongwuyan/RainCough-panel-web/tree/extensions
+```
+
+### 新增：响应码
+
+- `X-RC-Code`、`X-RC-Source`、`X-RC-Catalog-Version`、`X-RC-Request-Id`
+- 响应码扩展安装后按目录版本热加载
+- 业务响应 JSON 中的 `code` 优先写入响应头
+
+### 安全
+
+- 扩展包 sha256 校验
+- 官方 feed Ed25519 签名
+- ZIP 路径穿越防护
+- sidecar 独立 token，反代移除 Cookie
+- Manifest 运行时与权限校验
+
+### 版本
+
+- `VERSION` / `internal/config/config.go` / `web/package.json` / `install.sh` 同步 `1.0.3`
+- `releases.json` 加入 v1.0.3
+
 ## v1.0.2 — 2026-11-22
 
 **主题：接口管理中心 + 文件管理优化**

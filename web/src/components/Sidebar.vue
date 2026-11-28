@@ -22,6 +22,7 @@ const ifaces = ref([])
 const taskItems = ref([])
 const notices = ref([])
 const noticeOpen = ref(false)
+const extensionNav = ref([])
 let noticeTimer = null
 
 const unread = computed(() => notices.value.filter((n) => !n.read).length)
@@ -97,10 +98,34 @@ function openNotice(n) {
   if (n.path) router.push(n.path)
 }
 
+async function loadExtensionNav() {
+  try {
+    const d = await api.extensions()
+    const out = []
+    for (const rec of (d && d.installed) || []) {
+      if (!rec.enabled) continue
+      const nav = rec.contributes && rec.contributes.nav
+      if (!Array.isArray(nav)) continue
+      for (const item of nav) {
+        if (!item || !item.title) continue
+        out.push({
+          key: 'ext:' + rec.id,
+          label: item.title,
+          path: '/ext/' + encodeURIComponent(rec.id),
+          desc: '扩展 · ' + (rec.name || rec.id),
+          icon: 'EX',
+        })
+      }
+    }
+    extensionNav.value = out
+  } catch (e) { /* 扩展导航失败不影响面板 */ }
+}
+
 onMounted(() => {
   load()
   loadSearchIndex()
   loadNotices()
+  loadExtensionNav()
   noticeTimer = setInterval(loadNotices, 30000)
   api.panelVersion()
     .then((d) => { appVer.value = (d && d.version) || '' })
@@ -246,6 +271,23 @@ function isActive(name) {
           <div class="info">
             <div class="label">{{ pageMap[key].label }}</div>
             <div class="desc">{{ pageMap[key].desc }}</div>
+          </div>
+        </div>
+      </template>
+
+      <template v-if="extensionNav.length">
+        <div class="sidebar-section-label">扩展页</div>
+        <div
+          v-for="e in extensionNav"
+          :key="e.key"
+          class="plugin-item"
+          :class="{ active: route.path === e.path }"
+          @click="go(e.path)"
+        >
+          <div class="nav-icon">{{ e.icon }}</div>
+          <div class="info">
+            <div class="label">{{ e.label }}</div>
+            <div class="desc">{{ e.desc }}</div>
           </div>
         </div>
       </template>

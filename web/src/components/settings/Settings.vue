@@ -6,6 +6,7 @@ import { api } from '../../api'
 import HealthPanel from '../health/Health.vue'
 import AuditPanel from '../audit/Audit.vue'
 import PluginConfigPanel from './PluginConfig.vue'
+import ExtensionsPanel from './Extensions.vue'
 import SecretsPanel from './Secrets.vue'
 import BackupPanel from './Backup.vue'
 import SchedulesPanel from './Schedules.vue'
@@ -234,6 +235,7 @@ const NAV_GROUPS = [
       { key: 'login', label: '登录', desc: '密码与登录方式' },
       { key: 'panel', label: '面板信息', desc: '版本与运行状态' },
       { key: 'maint', label: '维护', desc: '数据清理' },
+      { key: 'extensions', label: '扩展', desc: '官方/签名扩展' },
     ],
   },
   {
@@ -602,8 +604,7 @@ const NAV_GROUPS = [
         </div>
 
         <!-- 维护 -->
-        <div v-else-if="active === 'maint'" class="st-group">
-          <div class="st-group-title">任务记录</div>
+        <div v-else-if="active === 'maint'" class="st-group">          <div class="st-group-title">任务记录</div>
           <p class="st-hint">插件安装、文件批量操作会在任务队列里留下记录。清理只删除记录，不影响任何文件。</p>
           <div class="st-actions">
             <button class="btn btn-danger" @click="clearDoneTasks">清理已完成任务</button>
@@ -617,6 +618,7 @@ const NAV_GROUPS = [
           </p>
         </div>
 
+        <div v-else-if="active === 'extensions'" class="st-embed"><ExtensionsPanel /></div>
         <div v-else-if="active === 'health'" class="st-embed"><HealthPanel /></div>
         <div v-else-if="active === 'audit'" class="st-embed"><AuditPanel /></div>
         <div v-else-if="active === 'plugin-config'" class="st-embed"><PluginConfigPanel /></div>

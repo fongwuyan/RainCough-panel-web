@@ -18,6 +18,7 @@ import PluginRollback from './components/settings/PluginRollback.vue'
 import Deps from './components/settings/Deps.vue'
 import Tokens from './components/settings/Tokens.vue'
 import Assets from './components/assets/Assets.vue'
+import ExtensionPage from './components/ExtensionPage.vue'
 import Login from './views/Login.vue'
 
 // 内置功能共 6 项: 工作台 / 文件管理 / 终端 / 任务列表 / 插件 / 设置
@@ -46,6 +47,7 @@ const router = createRouter({
     { path: '/assets', name: 'assets', component: Assets },
     { path: '/plugins', name: 'plugins', component: PluginHub },
     { path: '/settings', name: 'settings', component: Settings },
+    { path: '/ext/:id', name: 'extension-page', component: ExtensionPage },
     // 插件运行位(前端产物由 /api/plugins/<name>/assets/plugin.js 提供)
     { path: '/plugin/:name', name: 'plugin', component: PluginView },
     // 旧链接兜底: 已移除的页面统一回工作台

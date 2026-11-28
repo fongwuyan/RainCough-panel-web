@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>运行时检查</title>
+<style>
+body{font:14px system-ui;background:#111;color:#ddd;margin:0;padding:20px}
+h1{font-size:18px}pre{background:#1b1b1b;padding:14px;border-radius:8px;overflow:auto}
+button{background:#2d6cdf;color:#fff;border:0;border-radius:6px;padding:6px 12px}
+</style>
+<h1>运行时检查</h1>
+<button id="r">刷新</button>
+<pre id="out">加载中...</pre>
+<script>
+async function load(){
+  const r = await fetch('/api/ext/runtime-inspector/info');
+  const t = await r.text();
+  document.getElementById('out').textContent = t;
+}
+document.getElementById('r').onclick = load;
+load().catch(e => document.getElementById('out').textContent = String(e));
+</script>

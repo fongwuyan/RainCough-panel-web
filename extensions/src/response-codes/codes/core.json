@@ -1,0 +1,2506 @@
+{
+  "schema": 1,
+  "catalog_version": "2026.11.28.2",
+  "codes": [
+    {
+      "code": "RC-OK-000",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.000",
+      "message": "成功"
+    },
+    {
+      "code": "RC-OK-001",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.001",
+      "message": "已创建"
+    },
+    {
+      "code": "RC-OK-002",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.002",
+      "message": "已接受/已排队"
+    },
+    {
+      "code": "RC-OK-003",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.003",
+      "message": "无变化"
+    },
+    {
+      "code": "RC-OK-004",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.004",
+      "message": "部分成功"
+    },
+    {
+      "code": "RC-OK-005",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.005",
+      "message": "降级成功"
+    },
+    {
+      "code": "RC-OK-006",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.006",
+      "message": "用户取消"
+    },
+    {
+      "code": "RC-OK-007",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.007",
+      "message": "已跳过"
+    },
+    {
+      "code": "RC-OK-008",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.ok.008",
+      "message": "需要后续轮询"
+    },
+    {
+      "code": "RC-AUTH-001",
+      "kind": "error",
+      "http": 401,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "REAUTH",
+      "message_key": "rc.auth.001",
+      "message": "未登录"
+    },
+    {
+      "code": "RC-AUTH-002",
+      "kind": "error",
+      "http": 401,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "REAUTH",
+      "message_key": "rc.auth.002",
+      "message": "登录失败"
+    },
+    {
+      "code": "RC-AUTH-003",
+      "kind": "error",
+      "http": 401,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "REAUTH",
+      "message_key": "rc.auth.003",
+      "message": "会话过期"
+    },
+    {
+      "code": "RC-AUTH-004",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.auth.004",
+      "message": "无权限"
+    },
+    {
+      "code": "RC-AUTH-005",
+      "kind": "error",
+      "http": 401,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "REAUTH",
+      "message_key": "rc.auth.005",
+      "message": "访问密钥无效"
+    },
+    {
+      "code": "RC-AUTH-006",
+      "kind": "error",
+      "http": 401,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "REAUTH",
+      "message_key": "rc.auth.006",
+      "message": "访问密钥缺失"
+    },
+    {
+      "code": "RC-AUTH-007",
+      "kind": "error",
+      "http": 429,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.auth.007",
+      "message": "请求过于频繁"
+    },
+    {
+      "code": "RC-AUTH-008",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.auth.008",
+      "message": "账号被禁用"
+    },
+    {
+      "code": "RC-AUTH-009",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.auth.009",
+      "message": "登录策略拒绝"
+    },
+    {
+      "code": "RC-AUTH-010",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.auth.010",
+      "message": "来源校验失败"
+    },
+    {
+      "code": "RC-CFG-001",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.cfg.001",
+      "message": "客户端未配置面板地址"
+    },
+    {
+      "code": "RC-CFG-002",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.cfg.002",
+      "message": "地址格式错误"
+    },
+    {
+      "code": "RC-CFG-003",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.cfg.003",
+      "message": "访问密钥为空"
+    },
+    {
+      "code": "RC-CFG-004",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.cfg.004",
+      "message": "面板地址已变化"
+    },
+    {
+      "code": "RC-CFG-005",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.cfg.005",
+      "message": "版本不兼容"
+    },
+    {
+      "code": "RC-CFG-006",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.cfg.006",
+      "message": "设置读取失败"
+    },
+    {
+      "code": "RC-CFG-007",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.cfg.007",
+      "message": "设置写入失败"
+    },
+    {
+      "code": "RC-NET-001",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.net.001",
+      "message": "无网络"
+    },
+    {
+      "code": "RC-NET-002",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.net.002",
+      "message": "DNS 解析失败"
+    },
+    {
+      "code": "RC-NET-003",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.net.003",
+      "message": "连接被拒绝"
+    },
+    {
+      "code": "RC-NET-004",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.net.004",
+      "message": "连接超时"
+    },
+    {
+      "code": "RC-NET-005",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.net.005",
+      "message": "连接中断"
+    },
+    {
+      "code": "RC-NET-006",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.net.006",
+      "message": "TLS 证书错误"
+    },
+    {
+      "code": "RC-NET-007",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.net.007",
+      "message": "代理错误"
+    },
+    {
+      "code": "RC-NET-008",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.net.008",
+      "message": "读写超时"
+    },
+    {
+      "code": "RC-NET-009",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.net.009",
+      "message": "请求被取消"
+    },
+    {
+      "code": "RC-NET-010",
+      "kind": "error",
+      "http": 0,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.net.010",
+      "message": "重定向过多"
+    },
+    {
+      "code": "RC-HTTP-001",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.001",
+      "message": "请求参数错误"
+    },
+    {
+      "code": "RC-HTTP-002",
+      "kind": "error",
+      "http": 401,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.002",
+      "message": "未认证"
+    },
+    {
+      "code": "RC-HTTP-003",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.003",
+      "message": "无权限"
+    },
+    {
+      "code": "RC-HTTP-004",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.004",
+      "message": "资源不存在"
+    },
+    {
+      "code": "RC-HTTP-005",
+      "kind": "error",
+      "http": 405,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.005",
+      "message": "方法不允许"
+    },
+    {
+      "code": "RC-HTTP-006",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.006",
+      "message": "资源冲突"
+    },
+    {
+      "code": "RC-HTTP-007",
+      "kind": "error",
+      "http": 413,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.007",
+      "message": "请求体过大"
+    },
+    {
+      "code": "RC-HTTP-008",
+      "kind": "error",
+      "http": 429,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.http.008",
+      "message": "请求过于频繁"
+    },
+    {
+      "code": "RC-HTTP-009",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.http.009",
+      "message": "服务端内部错误"
+    },
+    {
+      "code": "RC-HTTP-010",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.http.010",
+      "message": "上游不可用"
+    },
+    {
+      "code": "RC-HTTP-011",
+      "kind": "error",
+      "http": 504,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.http.011",
+      "message": "上游超时"
+    },
+    {
+      "code": "RC-HTTP-012",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.012",
+      "message": "响应为空"
+    },
+    {
+      "code": "RC-HTTP-013",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.013",
+      "message": "响应类型错误"
+    },
+    {
+      "code": "RC-HTTP-014",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.http.014",
+      "message": "内容被截断"
+    },
+    {
+      "code": "RC-PARSE-001",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.001",
+      "message": "JSON 解析失败"
+    },
+    {
+      "code": "RC-PARSE-002",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.002",
+      "message": "缺少必需字段"
+    },
+    {
+      "code": "RC-PARSE-003",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.003",
+      "message": "字段类型不匹配"
+    },
+    {
+      "code": "RC-PARSE-004",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.004",
+      "message": "图片无法解码"
+    },
+    {
+      "code": "RC-PARSE-005",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.005",
+      "message": "ZIP 无效或加密"
+    },
+    {
+      "code": "RC-PARSE-006",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.006",
+      "message": "PDF 无效或加密"
+    },
+    {
+      "code": "RC-PARSE-007",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.007",
+      "message": "文本编码错误"
+    },
+    {
+      "code": "RC-PARSE-008",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.008",
+      "message": "数据版本过旧"
+    },
+    {
+      "code": "RC-PARSE-009",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.009",
+      "message": "数据版本过新"
+    },
+    {
+      "code": "RC-PARSE-010",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.parse.010",
+      "message": "响应不是图片"
+    },
+    {
+      "code": "RC-SYS-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.001",
+      "message": "面板内部错误"
+    },
+    {
+      "code": "RC-SYS-002",
+      "kind": "error",
+      "http": 503,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.002",
+      "message": "面板未就绪"
+    },
+    {
+      "code": "RC-SYS-003",
+      "kind": "error",
+      "http": 503,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.003",
+      "message": "系统繁忙"
+    },
+    {
+      "code": "RC-SYS-004",
+      "kind": "error",
+      "http": 504,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.004",
+      "message": "操作超时"
+    },
+    {
+      "code": "RC-SYS-005",
+      "kind": "error",
+      "http": 507,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.sys.005",
+      "message": "磁盘空间不足"
+    },
+    {
+      "code": "RC-SYS-006",
+      "kind": "error",
+      "http": 403,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.sys.006",
+      "message": "文件权限不足"
+    },
+    {
+      "code": "RC-SYS-007",
+      "kind": "error",
+      "http": 501,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.sys.007",
+      "message": "功能不支持"
+    },
+    {
+      "code": "RC-SYS-008",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.008",
+      "message": "依赖缺失"
+    },
+    {
+      "code": "RC-SYS-009",
+      "kind": "error",
+      "http": 503,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.009",
+      "message": "服务未运行"
+    },
+    {
+      "code": "RC-SYS-010",
+      "kind": "error",
+      "http": 503,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.010",
+      "message": "面板维护中"
+    },
+    {
+      "code": "RC-SYS-011",
+      "kind": "error",
+      "http": 409,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.sys.011",
+      "message": "面板版本过旧"
+    },
+    {
+      "code": "RC-SYS-012",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.sys.012",
+      "message": "系统调用失败"
+    },
+    {
+      "code": "RC-SYS-013",
+      "kind": "error",
+      "http": 409,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.sys.013",
+      "message": "响应码目录版本不匹配"
+    },
+    {
+      "code": "RC-SYS-014",
+      "kind": "error",
+      "http": 413,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.sys.014",
+      "message": "请求体过大"
+    },
+    {
+      "code": "RC-SYS-015",
+      "kind": "error",
+      "http": 400,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.sys.015",
+      "message": "请求格式错误"
+    },
+    {
+      "code": "RC-PLUGIN-001",
+      "kind": "error",
+      "http": 404,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.001",
+      "message": "插件未安装"
+    },
+    {
+      "code": "RC-PLUGIN-002",
+      "kind": "error",
+      "http": 503,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.002",
+      "message": "插件未运行"
+    },
+    {
+      "code": "RC-PLUGIN-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.003",
+      "message": "插件启动失败"
+    },
+    {
+      "code": "RC-PLUGIN-004",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.004",
+      "message": "插件停止失败"
+    },
+    {
+      "code": "RC-PLUGIN-005",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.005",
+      "message": "manifest 无效"
+    },
+    {
+      "code": "RC-PLUGIN-006",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.006",
+      "message": "安装失败"
+    },
+    {
+      "code": "RC-PLUGIN-007",
+      "kind": "error",
+      "http": 409,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.007",
+      "message": "版本不兼容"
+    },
+    {
+      "code": "RC-PLUGIN-008",
+      "kind": "error",
+      "http": 404,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.008",
+      "message": "接口不存在"
+    },
+    {
+      "code": "RC-PLUGIN-009",
+      "kind": "error",
+      "http": 504,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.plugin.009",
+      "message": "接口调用超时"
+    },
+    {
+      "code": "RC-PLUGIN-010",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.plugin.010",
+      "message": "接口调用失败"
+    },
+    {
+      "code": "RC-PLUGIN-011",
+      "kind": "error",
+      "http": 403,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.011",
+      "message": "接口无权限"
+    },
+    {
+      "code": "RC-PLUGIN-012",
+      "kind": "error",
+      "http": 403,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.012",
+      "message": "插件被禁用"
+    },
+    {
+      "code": "RC-PLUGIN-013",
+      "kind": "error",
+      "http": 400,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.013",
+      "message": "插件配置无效"
+    },
+    {
+      "code": "RC-PLUGIN-014",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.014",
+      "message": "前端入口缺失"
+    },
+    {
+      "code": "RC-PLUGIN-015",
+      "kind": "error",
+      "http": 404,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.015",
+      "message": "静态资源缺失"
+    },
+    {
+      "code": "RC-PLUGIN-016",
+      "kind": "error",
+      "http": 409,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.016",
+      "message": "需要重载插件"
+    },
+    {
+      "code": "RC-PLUGIN-017",
+      "kind": "error",
+      "http": 409,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.017",
+      "message": "插件正忙"
+    },
+    {
+      "code": "RC-PLUGIN-018",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.018",
+      "message": "依赖插件缺失"
+    },
+    {
+      "code": "RC-PLUGIN-019",
+      "kind": "error",
+      "http": 400,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.019",
+      "message": "接口参数不合法"
+    },
+    {
+      "code": "RC-PLUGIN-020",
+      "kind": "error",
+      "http": 502,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.020",
+      "message": "插件返回非法数据"
+    },
+    {
+      "code": "RC-PLUGIN-021",
+      "kind": "error",
+      "http": 502,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.021",
+      "message": "插件返回未注册响应码"
+    },
+    {
+      "code": "RC-PLUGIN-022",
+      "kind": "error",
+      "http": 502,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.022",
+      "message": "插件返回越权响应码"
+    },
+    {
+      "code": "RC-PLUGIN-023",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.023",
+      "message": "插件响应码语义冲突"
+    },
+    {
+      "code": "RC-PLUGIN-024",
+      "kind": "error",
+      "http": 503,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.plugin.024",
+      "message": "插件响应码目录不可用"
+    },
+    {
+      "code": "RC-PLUGIN-025",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.025",
+      "message": "插件响应码数量超限"
+    },
+    {
+      "code": "RC-PLUGIN-026",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.026",
+      "message": "插件响应码目录缺失"
+    },
+    {
+      "code": "RC-PLUGIN-027",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "NONE",
+      "message_key": "rc.plugin.027",
+      "message": "插件响应码目录格式错误"
+    },
+    {
+      "code": "RC-PLUGIN-028",
+      "kind": "error",
+      "http": 409,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.028",
+      "message": "插件响应码目录版本冲突"
+    },
+    {
+      "code": "RC-PLUGIN-029",
+      "kind": "error",
+      "http": 409,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.plugin.029",
+      "message": "插件响应码指纹冲突"
+    },
+    {
+      "code": "RC-JM-001",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.001",
+      "message": "云端库加载失败"
+    },
+    {
+      "code": "RC-JM-002",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.002",
+      "message": "搜索失败"
+    },
+    {
+      "code": "RC-JM-003",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.003",
+      "message": "搜索结果为空"
+    },
+    {
+      "code": "RC-JM-004",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.004",
+      "message": "本子详情失败"
+    },
+    {
+      "code": "RC-JM-005",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.005",
+      "message": "本子不存在"
+    },
+    {
+      "code": "RC-JM-006",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.006",
+      "message": "章节列表失败"
+    },
+    {
+      "code": "RC-JM-007",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.007",
+      "message": "章节不存在"
+    },
+    {
+      "code": "RC-JM-008",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.008",
+      "message": "页面列表失败"
+    },
+    {
+      "code": "RC-JM-009",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.009",
+      "message": "页面图片获取失败"
+    },
+    {
+      "code": "RC-JM-010",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.010",
+      "message": "页面图片解码失败"
+    },
+    {
+      "code": "RC-JM-011",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.011",
+      "message": "封面生成失败"
+    },
+    {
+      "code": "RC-JM-012",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.012",
+      "message": "封面不可用"
+    },
+    {
+      "code": "RC-JM-013",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.013",
+      "message": "服务端下载启动失败"
+    },
+    {
+      "code": "RC-JM-014",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.014",
+      "message": "下载任务不存在"
+    },
+    {
+      "code": "RC-JM-015",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.015",
+      "message": "服务端下载有失败页"
+    },
+    {
+      "code": "RC-JM-016",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.016",
+      "message": "服务端下载被取消"
+    },
+    {
+      "code": "RC-JM-017",
+      "kind": "error",
+      "http": 504,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.jm.017",
+      "message": "服务端备包超时"
+    },
+    {
+      "code": "RC-JM-018",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.018",
+      "message": "批量任务启动失败"
+    },
+    {
+      "code": "RC-JM-019",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.019",
+      "message": "批量任务正忙"
+    },
+    {
+      "code": "RC-JM-020",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.020",
+      "message": "批量任务未运行"
+    },
+    {
+      "code": "RC-JM-021",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.021",
+      "message": "本子未下载，无法阅读"
+    },
+    {
+      "code": "RC-JM-022",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.022",
+      "message": "ZIP 未就绪"
+    },
+    {
+      "code": "RC-JM-023",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.023",
+      "message": "服务器库删除失败"
+    },
+    {
+      "code": "RC-JM-024",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.024",
+      "message": "元数据无效"
+    },
+    {
+      "code": "RC-JM-025",
+      "kind": "error",
+      "http": 429,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.025",
+      "message": "云端请求限流"
+    },
+    {
+      "code": "RC-JM-026",
+      "kind": "error",
+      "http": 503,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.026",
+      "message": "源站不可用"
+    },
+    {
+      "code": "RC-JM-027",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.027",
+      "message": "页面数为空"
+    },
+    {
+      "code": "RC-JM-028",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.028",
+      "message": "阅读进度保存失败"
+    },
+    {
+      "code": "RC-JM-029",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.029",
+      "message": "阅读进度读取失败"
+    },
+    {
+      "code": "RC-JM-030",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.030",
+      "message": "搜索分页越界"
+    },
+    {
+      "code": "RC-JM-031",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.jm.031",
+      "message": "搜索模式不支持"
+    },
+    {
+      "code": "RC-DL-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.001",
+      "message": "队列读取失败"
+    },
+    {
+      "code": "RC-DL-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.002",
+      "message": "队列写入失败"
+    },
+    {
+      "code": "RC-DL-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.003",
+      "message": "入队失败"
+    },
+    {
+      "code": "RC-DL-004",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.dl.004",
+      "message": "ZIP 传输失败"
+    },
+    {
+      "code": "RC-DL-005",
+      "kind": "error",
+      "http": 507,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.005",
+      "message": "存储空间不足"
+    },
+    {
+      "code": "RC-DL-006",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.006",
+      "message": "ZIP 结构无效"
+    },
+    {
+      "code": "RC-DL-007",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.007",
+      "message": "入库失败"
+    },
+    {
+      "code": "RC-DL-008",
+      "kind": "error",
+      "http": 504,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.dl.008",
+      "message": "下载超时"
+    },
+    {
+      "code": "RC-DL-009",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.009",
+      "message": "下载被取消"
+    },
+    {
+      "code": "RC-DL-010",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.010",
+      "message": "下载被暂停"
+    },
+    {
+      "code": "RC-DL-011",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "rc.dl.011",
+      "message": "恢复下载失败"
+    },
+    {
+      "code": "RC-DL-012",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.012",
+      "message": "下载包为空"
+    },
+    {
+      "code": "RC-DL-013",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.013",
+      "message": "下载任务已存在"
+    },
+    {
+      "code": "RC-DL-014",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.014",
+      "message": "下载任务不存在"
+    },
+    {
+      "code": "RC-DL-015",
+      "kind": "error",
+      "http": 429,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.015",
+      "message": "并发队列已满"
+    },
+    {
+      "code": "RC-DL-016",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.dl.016",
+      "message": "ZIP 校验失败"
+    },
+    {
+      "code": "RC-LIB-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.001",
+      "message": "索引损坏"
+    },
+    {
+      "code": "RC-LIB-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.002",
+      "message": "索引读取失败"
+    },
+    {
+      "code": "RC-LIB-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.003",
+      "message": "索引写入失败"
+    },
+    {
+      "code": "RC-LIB-004",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.004",
+      "message": "本子不存在"
+    },
+    {
+      "code": "RC-LIB-005",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.005",
+      "message": "章节不存在"
+    },
+    {
+      "code": "RC-LIB-006",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.006",
+      "message": "导入文件无效"
+    },
+    {
+      "code": "RC-LIB-007",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.007",
+      "message": "同名本子已存在"
+    },
+    {
+      "code": "RC-LIB-008",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.008",
+      "message": "PDF 入库失败"
+    },
+    {
+      "code": "RC-LIB-009",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.009",
+      "message": "删除失败"
+    },
+    {
+      "code": "RC-LIB-010",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.010",
+      "message": "封面生成失败"
+    },
+    {
+      "code": "RC-LIB-011",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.011",
+      "message": "书库扫描失败"
+    },
+    {
+      "code": "RC-LIB-012",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.012",
+      "message": "旧数据迁移失败"
+    },
+    {
+      "code": "RC-LIB-013",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.013",
+      "message": "书库路径不可写"
+    },
+    {
+      "code": "RC-LIB-014",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.lib.014",
+      "message": "本子文件缺失"
+    },
+    {
+      "code": "RC-FS-001",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.001",
+      "message": "路径非法"
+    },
+    {
+      "code": "RC-FS-002",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.002",
+      "message": "路径不存在"
+    },
+    {
+      "code": "RC-FS-003",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.003",
+      "message": "路径无权限"
+    },
+    {
+      "code": "RC-FS-004",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.004",
+      "message": "读取失败"
+    },
+    {
+      "code": "RC-FS-005",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.005",
+      "message": "写入失败"
+    },
+    {
+      "code": "RC-FS-006",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.006",
+      "message": "上传失败"
+    },
+    {
+      "code": "RC-FS-007",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.007",
+      "message": "分片上传失败"
+    },
+    {
+      "code": "RC-FS-008",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.008",
+      "message": "文件名冲突"
+    },
+    {
+      "code": "RC-FS-009",
+      "kind": "error",
+      "http": 413,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.009",
+      "message": "文件过大"
+    },
+    {
+      "code": "RC-FS-010",
+      "kind": "error",
+      "http": 507,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.010",
+      "message": "磁盘空间不足"
+    },
+    {
+      "code": "RC-FS-011",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.011",
+      "message": "哈希计算失败"
+    },
+    {
+      "code": "RC-FS-012",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.012",
+      "message": "解压失败"
+    },
+    {
+      "code": "RC-FS-013",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.013",
+      "message": "回收站操作失败"
+    },
+    {
+      "code": "RC-FS-014",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.014",
+      "message": "回收站恢复失败"
+    },
+    {
+      "code": "RC-FS-015",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.015",
+      "message": "回收站清理失败"
+    },
+    {
+      "code": "RC-FS-016",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.016",
+      "message": "搜索失败"
+    },
+    {
+      "code": "RC-FS-017",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.017",
+      "message": "批量操作正忙"
+    },
+    {
+      "code": "RC-FS-018",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.018",
+      "message": "批量操作已取消"
+    },
+    {
+      "code": "RC-FS-019",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.019",
+      "message": "下载失败"
+    },
+    {
+      "code": "RC-FS-020",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.020",
+      "message": "预览失败"
+    },
+    {
+      "code": "RC-FS-021",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.021",
+      "message": "压缩包不支持"
+    },
+    {
+      "code": "RC-FS-022",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.fs.022",
+      "message": "目标路径越界"
+    },
+    {
+      "code": "RC-SVC-001",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.001",
+      "message": "服务不存在"
+    },
+    {
+      "code": "RC-SVC-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.002",
+      "message": "启动失败"
+    },
+    {
+      "code": "RC-SVC-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.003",
+      "message": "停止失败"
+    },
+    {
+      "code": "RC-SVC-004",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.004",
+      "message": "重启失败"
+    },
+    {
+      "code": "RC-SVC-005",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.005",
+      "message": "自启动设置失败"
+    },
+    {
+      "code": "RC-SVC-006",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.006",
+      "message": "日志读取失败"
+    },
+    {
+      "code": "RC-SVC-007",
+      "kind": "error",
+      "http": 503,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.007",
+      "message": "健康检查失败"
+    },
+    {
+      "code": "RC-SVC-008",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.008",
+      "message": "服务未安装"
+    },
+    {
+      "code": "RC-SVC-009",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.svc.009",
+      "message": "服务正忙"
+    },
+    {
+      "code": "RC-JOB-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.job.001",
+      "message": "任务列表失败"
+    },
+    {
+      "code": "RC-JOB-002",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.job.002",
+      "message": "任务不存在"
+    },
+    {
+      "code": "RC-JOB-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.job.003",
+      "message": "取消失败"
+    },
+    {
+      "code": "RC-JOB-004",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.job.004",
+      "message": "重试失败"
+    },
+    {
+      "code": "RC-JOB-005",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.job.005",
+      "message": "清理失败"
+    },
+    {
+      "code": "RC-JOB-006",
+      "kind": "error",
+      "http": 504,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.job.006",
+      "message": "任务超时"
+    },
+    {
+      "code": "RC-JOB-007",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.job.007",
+      "message": "状态不可变更"
+    },
+    {
+      "code": "RC-BAK-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.001",
+      "message": "备份创建失败"
+    },
+    {
+      "code": "RC-BAK-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.002",
+      "message": "备份列表失败"
+    },
+    {
+      "code": "RC-BAK-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.003",
+      "message": "备份下载失败"
+    },
+    {
+      "code": "RC-BAK-004",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.004",
+      "message": "备份恢复失败"
+    },
+    {
+      "code": "RC-BAK-005",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.005",
+      "message": "备份文件无效"
+    },
+    {
+      "code": "RC-BAK-006",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.006",
+      "message": "备份不存在"
+    },
+    {
+      "code": "RC-BAK-007",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.007",
+      "message": "安全备份创建失败"
+    },
+    {
+      "code": "RC-BAK-008",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.bak.008",
+      "message": "恢复后需要重启"
+    },
+    {
+      "code": "RC-UPD-001",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.001",
+      "message": "更新检查失败"
+    },
+    {
+      "code": "RC-UPD-002",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.002",
+      "message": "没有可用更新"
+    },
+    {
+      "code": "RC-UPD-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.003",
+      "message": "更新下载失败"
+    },
+    {
+      "code": "RC-UPD-004",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.004",
+      "message": "更新校验失败"
+    },
+    {
+      "code": "RC-UPD-005",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.005",
+      "message": "更新应用失败"
+    },
+    {
+      "code": "RC-UPD-006",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.006",
+      "message": "面板重启失败"
+    },
+    {
+      "code": "RC-UPD-007",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.007",
+      "message": "回滚失败"
+    },
+    {
+      "code": "RC-UPD-008",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.008",
+      "message": "当前版本不支持更新"
+    },
+    {
+      "code": "RC-UPD-009",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.upd.009",
+      "message": "更新正忙"
+    },
+    {
+      "code": "RC-NOTIFY-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.notify.001",
+      "message": "通知状态读取失败"
+    },
+    {
+      "code": "RC-NOTIFY-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.notify.002",
+      "message": "通知标记失败"
+    },
+    {
+      "code": "RC-NOTIFY-003",
+      "kind": "error",
+      "http": 503,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.notify.003",
+      "message": "通知源不可用"
+    },
+    {
+      "code": "RC-RD-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.001",
+      "message": "打开章节失败"
+    },
+    {
+      "code": "RC-RD-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.002",
+      "message": "页面解码失败"
+    },
+    {
+      "code": "RC-RD-003",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.003",
+      "message": "页码越界"
+    },
+    {
+      "code": "RC-RD-004",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.004",
+      "message": "内存不足"
+    },
+    {
+      "code": "RC-RD-005",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.005",
+      "message": "PDF 渲染失败"
+    },
+    {
+      "code": "RC-RD-006",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.006",
+      "message": "阅读进度保存失败"
+    },
+    {
+      "code": "RC-RD-007",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.007",
+      "message": "阅读源不支持"
+    },
+    {
+      "code": "RC-RD-008",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.rd.008",
+      "message": "阅读器状态异常"
+    },
+    {
+      "code": "RC-PERM-001",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.perm.001",
+      "message": "悬浮窗权限缺失"
+    },
+    {
+      "code": "RC-PERM-002",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.perm.002",
+      "message": "通知权限缺失"
+    },
+    {
+      "code": "RC-PERM-003",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.perm.003",
+      "message": "文件访问权限缺失"
+    },
+    {
+      "code": "RC-PERM-004",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "OPEN_SETTINGS",
+      "message_key": "rc.perm.004",
+      "message": "前台服务权限缺失"
+    },
+    {
+      "code": "RC-STORE-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.store.001",
+      "message": "设置读取失败"
+    },
+    {
+      "code": "RC-STORE-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.store.002",
+      "message": "设置写入失败"
+    },
+    {
+      "code": "RC-STORE-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.store.003",
+      "message": "缓存清理失败"
+    },
+    {
+      "code": "RC-STORE-004",
+      "kind": "error",
+      "http": 507,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.store.004",
+      "message": "磁盘空间不足"
+    },
+    {
+      "code": "RC-STORE-005",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.store.005",
+      "message": "文件描述符耗尽"
+    },
+    {
+      "code": "RC-CLIENT-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.client.001",
+      "message": "客户端内部错误"
+    },
+    {
+      "code": "RC-CLIENT-002",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.client.002",
+      "message": "页面状态异常"
+    },
+    {
+      "code": "RC-CLIENT-003",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.client.003",
+      "message": "参数非法"
+    },
+    {
+      "code": "RC-CLIENT-004",
+      "kind": "error",
+      "http": 200,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.client.004",
+      "message": "操作被取消"
+    },
+    {
+      "code": "RC-CLIENT-005",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.client.005",
+      "message": "不支持的操作"
+    },
+    {
+      "code": "RC-CLIENT-006",
+      "kind": "error",
+      "http": 409,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.client.006",
+      "message": "版本不匹配"
+    },
+    {
+      "code": "RC-CLIENT-007",
+      "kind": "error",
+      "http": 500,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.client.007",
+      "message": "协程已关闭"
+    },
+    {
+      "code": "RC-UNKNOWN-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.unknown.001",
+      "message": "未分类异常"
+    },
+    {
+      "code": "RC-UNKNOWN-002",
+      "kind": "error",
+      "http": 501,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.unknown.002",
+      "message": "未实现"
+    },
+    {
+      "code": "RC-UNKNOWN-003",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "rc.unknown.003",
+      "message": "断言失败"
+    }
+  ]
+}
