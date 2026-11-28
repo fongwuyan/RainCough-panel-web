@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "title": "响应码",
+  "description": "面板与插件响应码目录",
+  "sections": [
+    {
+      "type": "text",
+      "title": "目录版本",
+      "value": "2026.11.28.1"
+    },
+    {
+      "type": "text",
+      "title": "说明",
+      "value": "该扩展为面板响应提供统一 X-RC-Code 目录。"
+    }
+  ]
+}

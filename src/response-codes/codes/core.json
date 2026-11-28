@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "catalog_version": "2026.11.28.1",
+  "codes": [
+    {
+      "code": "RC-OK-000",
+      "kind": "success",
+      "http": 200,
+      "severity": "INFO",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "ok",
+      "message": "成功"
+    },
+    {
+      "code": "RC-AUTH-001",
+      "kind": "error",
+      "http": 401,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "REAUTH",
+      "message_key": "auth.unauthenticated",
+      "message": "未登录"
+    },
+    {
+      "code": "RC-AUTH-004",
+      "kind": "error",
+      "http": 403,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "auth.forbidden",
+      "message": "无权限"
+    },
+    {
+      "code": "RC-HTTP-001",
+      "kind": "error",
+      "http": 400,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "http.bad_request",
+      "message": "请求参数错误"
+    },
+    {
+      "code": "RC-HTTP-004",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "http.not_found",
+      "message": "资源不存在"
+    },
+    {
+      "code": "RC-HTTP-008",
+      "kind": "error",
+      "http": 429,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "http.rate_limited",
+      "message": "请求过于频繁"
+    },
+    {
+      "code": "RC-SYS-001",
+      "kind": "error",
+      "http": 500,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "sys.internal",
+      "message": "面板内部错误"
+    },
+    {
+      "code": "RC-EXTMGR-001",
+      "kind": "error",
+      "http": 502,
+      "severity": "WARN",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "ext.feed",
+      "message": "官方源不可用"
+    },
+    {
+      "code": "RC-EXTMGR-003",
+      "kind": "error",
+      "http": 404,
+      "severity": "WARN",
+      "retryable": false,
+      "action": "NONE",
+      "message_key": "ext.not_found",
+      "message": "扩展不存在"
+    },
+    {
+      "code": "RC-EXTMGR-008",
+      "kind": "error",
+      "http": 502,
+      "severity": "ERROR",
+      "retryable": true,
+      "action": "RETRY",
+      "message_key": "ext.install_failed",
+      "message": "扩展安装失败"
+    }
+  ]
+}

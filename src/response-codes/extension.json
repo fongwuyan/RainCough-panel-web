@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "id": "response-codes",
+  "name": "响应码",
+  "version": "1.0.0",
+  "type": "system",
+  "integration": {
+    "mode": "integrated",
+    "impacts": [
+      "ui.settings",
+      "http.response"
+    ]
+  },
+  "runtime": {
+    "type": "declarative"
+  },
+  "panel_min": "1.0.3",
+  "panel_max": "1.0.x",
+  "description": "面板/插件响应码目录与设置页",
+  "capabilities": [
+    "response_codes",
+    "settings.page"
+  ],
+  "permissions": [
+    "response_codes.read",
+    "settings.page.register",
+    "http.response.register"
+  ],
+  "contributes": {
+    "settings_pages": [
+      {
+        "id": "response-codes",
+        "title": "响应码",
+        "entry": "settings/page.json"
+      }
+    ]
+  }
+}
