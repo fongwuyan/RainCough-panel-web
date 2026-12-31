@@ -150,6 +150,7 @@ const PAGES = [
   { key: 'terminal', label: '终端', path: '/terminal', desc: 'Shell', icon: 'TM' },
   { key: 'tasks', label: '任务列表', path: '/tasks', desc: '队列与进度', icon: 'TK' },
   { key: 'nodes', label: '节点管理', path: '/nodes', desc: '生图/推理节点', icon: 'ND' },
+  { key: 'ddos', label: 'DDoS 控制台', path: '/ddos', desc: '压力测试任务下发与监控', icon: 'DD' },
   { key: 'plugins', label: '插件', path: '/plugins', desc: '管理与安装', icon: 'PL' },
   { key: 'interfaces', label: '接口', path: '/interfaces', desc: '注册与状态', icon: 'IF' },
   { key: 'health', label: '健康', path: '/health', desc: '服务与接口状态', icon: 'HT' },
@@ -166,7 +167,7 @@ const PAGES = [
 const pageMap = Object.fromEntries(PAGES.map((p) => [p.key, p]))
 const NAV_GROUPS = [
   { label: '', keys: ['workspace'] },
-  { label: '运行', keys: ['tasks', 'nodes', 'terminal'] },
+  { label: '运行', keys: ['tasks', 'nodes', 'ddos', 'terminal'] },
   { label: '内容', keys: ['fm', 'assets'] },
   { label: '扩展', keys: ['plugins', 'interfaces'] },
   { label: '系统', keys: ['settings'] },
@@ -210,6 +211,7 @@ function isActive(name) {
   if (name === 'terminal') return route.name === 'terminal'
   if (name === 'tasks') return route.name === 'tasks'
   if (name === 'nodes') return route.name === 'nodes'
+  if (name === 'ddos') return route.name === 'ddos'
   if (name === 'plugins') return route.name === 'plugins' || route.name === 'plugin'
   if (name === 'interfaces') return route.name === 'interfaces'
   if (name === 'health') return route.name === 'health'

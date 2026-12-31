@@ -20,6 +20,26 @@ async function req(method, url, body, isForm) {
   return data
 }
 
+// DDoS control-plane endpoints are intentionally X-RC-Key only (never session).
+// The key is fetched from the session-protected panel endpoint at runtime and
+// kept only in component memory, never persisted in localStorage.
+async function reqDDoS(method, url, key, body) {
+  const opts = { method, headers: { 'X-RC-Key': key || '' } }
+  if (body !== undefined) {
+    opts.headers['Content-Type'] = 'application/json'
+    opts.body = JSON.stringify(body)
+  }
+  const res = await fetch(url, opts)
+  const data = await res.json().catch(() => null)
+  if (!res.ok || (data && data.ok === false)) {
+    const err = new Error((data && data.error) || `HTTP ${res.status}`)
+    err.status = res.status
+    err.data = data
+    throw err
+  }
+  return data
+}
+
 async function reqForm(url, fd) {
   return req('POST', url, fd, true)
 }
@@ -334,7 +354,15 @@ export const api = {
   storePluginInstall: (name) => req('POST', '/api/store/plugin/install', { name }),
   storePluginUpdate: (name) => req('POST', '/api/store/plugin/update', { name }),
   storePluginRemove: (name) => req('POST', '/api/store/plugin/remove', { name }),
-  panelVersion: () => req('GET', '/api/panel/version'),  panelInstallCommand: () => req('GET', '/api/panel/install-command'),
+  panelVersion: () => req('GET', '/api/panel/version'),
+  panelRestKey: () => req('GET', '/api/panel/restkey'),
+  ddosNodes: (key) => reqDDoS('GET', '/api/ddos/nodes', key),
+  ddosMethods: (key) => reqDDoS('GET', '/api/ddos/methods', key),
+  ddosHistory: (key, limit = 50) => reqDDoS('GET', `/api/ddos/history?limit=${encodeURIComponent(limit)}`, key),
+  ddosStart: (key, payload) => reqDDoS('POST', '/api/ddos/jobs', key, payload),
+  ddosJob: (key, id) => reqDDoS('GET', `/api/ddos/jobs/${encodeURIComponent(id)}`, key),
+  ddosStop: (key, id) => reqDDoS('POST', `/api/ddos/jobs/${encodeURIComponent(id)}/stop`, key, {}),
+  panelInstallCommand: () => req('GET', '/api/panel/install-command'),
   panelUpdateCheck: () => req('GET', '/api/panel/update/check'),
   panelUpdateState: () => req('GET', '/api/panel/update/state'),
   panelUpdateApply: (version) => req('POST', '/api/panel/update/apply', { version: version || '' }),

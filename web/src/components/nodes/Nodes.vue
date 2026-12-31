@@ -28,10 +28,20 @@
         <label class="np-field"><span>SSH 用户</span><input v-model="form.ssh_user" placeholder="root" /></label>
         <label class="np-field"><span>SSH 密码</span><input v-model="form.ssh_password" type="password" placeholder="可留空" /></label>
         <label class="np-field span2"><span>MAC 地址（开机用）</span><input v-model="form.mac" placeholder="AA:BB:CC:DD:EE:FF" /></label>
+        <label class="np-field"><span>权重</span><input v-model.number="form.weight" type="number" placeholder="1" /></label>
+        <label class="np-field"><span>区域</span><input v-model="form.region" placeholder="office / cn-east" /></label>
+        <label class="np-field"><span>角色（逗号）</span><input v-model="rolesText" placeholder="panel,ddos,rain-ai" /></label>
+        <label class="np-field"><span>标签（逗号）</span><input v-model="tagsText" placeholder="prod,local" /></label>
+        <label class="np-field span2"><span>DDoS Methods（逗号）</span><input v-model="methodsText" placeholder="http_get,http_post" /></label>
+        <label class="np-field"><span>DDoS MaxConcurrency</span><input v-model.number="form.ddos.max_concurrency" type="number" /></label>
+        <label class="np-field"><span>DDoS MaxPPS</span><input v-model.number="form.ddos.max_pps" type="number" /></label>
+        <label class="np-field"><span>DDoS MaxDurationSec</span><input v-model.number="form.ddos.max_duration_sec" type="number" /></label>
+        <label class="np-field"><span>DDoS MaxJobs</span><input v-model.number="form.ddos.max_jobs" type="number" /></label>
       </div>
       <div class="node-form-foot">
         <label class="np-check"><input v-model="form.publish" type="checkbox" /> 参与发布</label>
         <label class="np-check"><input v-model="form.enabled" type="checkbox" /> 启用</label>
+        <label class="np-check"><input v-model="form.ddos.enabled" type="checkbox" /> 启用 DDoS capability</label>
         <span class="np-hint">f 节点请保持不参与发布</span>
         <span class="np-grow"></span>
         <button class="btn btn-sm" :disabled="busy" @click="sshTest">测试 SSH</button>
@@ -51,25 +61,42 @@
           <span class="node-badge" :class="n.status">{{ statusText(n.status) }}</span>
         </div>
         <div class="node-badges">
+          <span v-if="n.local" class="node-badge local">本地节点</span>
+          <span v-if="n.local || n.panel_managed" class="node-badge panel">Panel</span>
           <span v-if="!n.publish" class="node-badge warn">不参与发布</span>
           <span v-if="!n.enabled" class="node-badge">已停用</span>
           <span v-if="n.group" class="node-badge">{{ n.group }}</span>
+          <span v-for="r in (n.roles || [])" :key="'r'+r" class="node-badge">{{ r }}</span>
+          <span v-if="(n.capabilities || []).includes('ddos')" class="node-badge ddos">DDoS</span>
+          <span v-if="n.ddos" class="node-badge" :class="n.ddos.ready ? 'online' : 'warn'">DDoS {{ n.ddos.ready ? 'ready' : 'not ready' }}</span>
+          <span v-for="c in ddosCaps(n)" :key="'c'+c" class="node-badge caps">{{ c }}</span>
         </div>
         <div class="node-facts">
           <div><span>版本</span><b>{{ n.version || '-' }}</b></div>
           <div><span>GPU</span><b>{{ n.gpu || '-' }}</b></div>
           <div><span>最近</span><b>{{ n.last_seen ? timeText(n.last_seen) : '-' }}</b></div>
+          <div v-if="n.ddos"><span>DDoS Jobs</span><b>{{ n.ddos.current_jobs || 0 }} / {{ n.ddos.max_jobs || '-' }}</b></div>
+          <div v-if="n.ddos"><span>DDoS Limits</span><b>{{ n.ddos.max_concurrency || 0 }}c / {{ n.ddos.max_pps || 0 }}pps</b></div>
+          <div v-if="n.ddos"><span>DDoS Methods</span><b>{{ (n.ddos.methods || []).join(', ') || '-' }}</b></div>
+        </div>
+        <div v-if="n.ddos && (n.ddos.method_specs || []).length" class="node-msg" style="color:var(--text-muted)">
+          方法数：{{ (n.ddos.methods || []).length }} · 分类：{{ [...new Set((n.ddos.method_specs || []).map(x => x.category))].join('/') }}
+        </div>
+        <div v-if="n.ddos && (n.ddos.unavailable_methods || []).length" class="node-msg">
+          不可用：{{ (n.ddos.unavailable_methods || []).slice(0, 5).map(x => x.id).join(', ') }}{{ (n.ddos.unavailable_methods || []).length > 5 ? ' …' : '' }}
         </div>
         <div v-if="n.message" class="node-msg">{{ n.message }}</div>
         <div class="node-actions">
           <button class="btn btn-sm" :disabled="busy" @click="test(n)">测试</button>
-          <button class="btn btn-sm" :disabled="busy" @click="install(n)">部署/升级</button>
-          <button class="btn btn-sm" :disabled="busy" @click="preflight(n)">预检</button>
-          <button class="btn btn-sm" :disabled="busy" @click="power(n, 'reboot')">重启</button>
-          <button class="btn btn-sm" :disabled="busy" @click="power(n, 'shutdown')">关机</button>
-          <button class="btn btn-sm" :disabled="busy" @click="power(n, 'poweron')">开机</button>
+          <button class="btn btn-sm" :disabled="busy" @click="edit(n)">编辑</button>
+          <button class="btn btn-sm" v-if="!n.local" :disabled="busy" @click="install(n)">部署/升级</button>
+          <button class="btn btn-sm" v-if="!n.local" :disabled="busy" @click="preflight(n)">预检</button>
+          <button class="btn btn-sm" v-if="!n.local" :disabled="busy" @click="power(n, 'reboot')">重启</button>
+          <button class="btn btn-sm" v-if="!n.local" :disabled="busy" @click="power(n, 'shutdown')">关机</button>
+          <button class="btn btn-sm" v-if="!n.local" :disabled="busy" @click="power(n, 'poweron')">开机</button>
           <button class="btn btn-sm" :disabled="busy" @click="detailNode(n)">详情</button>
-          <button class="btn btn-sm btn-danger" :disabled="busy" @click="remove(n)">删除</button>
+          <button class="btn btn-sm" v-if="n.ddos" :disabled="!(n.ddos.method_specs || []).length" :title="(n.ddos.method_specs || []).length ? '查看节点声明的 DDoS 方法与参数 Schema' : '先测试节点以拉取 DDoS capability 元数据'" @click="openMethods(n)">DDoS 方法</button>
+          <button class="btn btn-sm btn-danger" v-if="!n.local && !n.panel_managed" :disabled="busy" @click="remove(n)">删除</button>
         </div>
       </article>
       <div v-if="!nodes.length" class="node-empty">还没有节点，点「添加节点」接入。</div>
@@ -84,11 +111,75 @@
         <pre>{{ detail }}</pre>
       </aside>
     </div>
+
+    <div v-if="methodsNode" class="np-mask" @click.self="methodsNode = null">
+      <aside class="np-drawer ddos-drawer">
+        <div class="np-drawer-head">
+          <b>{{ methodsNode.name }} · DDoS 方法与参数</b>
+          <button class="btn btn-sm btn-ghost" @click="methodsNode = null">×</button>
+        </div>
+        <div class="ddos-meta">
+          <div><span>节点</span><b>{{ methodsNode.id }} · {{ methodsNode.host }}:{{ methodsNode.port }}</b></div>
+          <div><span>可用方法</span><b>{{ (methodsNode.ddos.methods || []).length }} / {{ methodSpecs.length }}</b></div>
+          <div><span>能力</span><b>{{ ddosCaps(methodsNode).join(' / ') || '-' }}</b></div>
+          <div><span>不可用</span><b>{{ (methodsNode.ddos.unavailable_methods || []).length }}</b></div>
+        </div>
+        <div class="ddos-filters">
+          <input v-model.trim="methodQuery" placeholder="搜索方法 ID / 名称 / 分类" />
+          <select v-model="methodCategory">
+            <option value="">全部分类</option>
+            <option v-for="c in methodCategories" :key="c" :value="c">{{ c }}</option>
+          </select>
+          <span class="np-muted">匹配 {{ filteredMethods.length }} 项</span>
+        </div>
+        <div class="ddos-method-layout">
+          <div class="ddos-method-list">
+            <button v-for="sp in filteredMethods" :key="sp.id" class="ddos-method-item" :class="{ active: sp.id === selectedMethodId }" @click="selectedMethodId = sp.id">
+              <span class="ddos-method-name"><b>{{ sp.name }}</b><code>{{ sp.id }}</code></span>
+              <span class="ddos-method-tags"><em>{{ sp.category }}</em><em v-if="methodUnavailable(sp)" class="warn">不可用</em></span>
+            </button>
+            <div v-if="!filteredMethods.length" class="ddos-empty">没有匹配的方法</div>
+          </div>
+          <section v-if="selectedMethod" class="ddos-method-detail">
+            <h3>{{ selectedMethod.name }}</h3>
+            <code class="ddos-id">{{ selectedMethod.id }}</code>
+            <div class="ddos-detail-badges">
+              <span>{{ selectedMethod.category }}</span>
+              <span>target: {{ selectedMethod.target_kind }}</span>
+              <span>unit: {{ selectedMethod.unit }}</span>
+              <span>priority: {{ selectedMethod.priority }}</span>
+              <span v-if="selectedMethod.coming_soon" class="warn">coming soon</span>
+            </div>
+            <div v-if="methodUnavailable(selectedMethod)" class="ddos-reason">当前节点不可用：{{ methodUnavailable(selectedMethod) }}</div>
+            <p v-if="selectedMethod.description" class="ddos-desc">{{ selectedMethod.description }}</p>
+            <h4>能力要求</h4>
+            <div v-if="(selectedMethod.requires || []).length" class="ddos-req-list"><span v-for="r in selectedMethod.requires" :key="r">{{ r }}</span></div>
+            <div v-else class="np-muted">无额外能力要求</div>
+            <h4>参数 Schema</h4>
+            <table v-if="schemaRows(selectedMethod).length" class="ddos-schema-table">
+              <thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>约束</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr v-for="row in schemaRows(selectedMethod)" :key="row.key">
+                  <td><code>{{ row.key }}</code><span v-if="row.required" class="ddos-required">必填</span></td>
+                  <td>{{ row.type }}</td>
+                  <td class="ddos-default">{{ row.defaultValue }}</td>
+                  <td>{{ row.constraints || '-' }}</td>
+                  <td>{{ row.description || '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div v-else class="np-muted">该方法没有额外参数，按 target 与通用 duration/concurrency/rate 运行。</div>
+            <p class="ddos-footnote">Schema 来自节点 <code>/node/v1/ddos/capabilities</code> 的 <code>method_specs</code>。节点管理页只展示元数据；实际任务通过 <code>/api/ddos/jobs</code> 或后续 FRTool 表单发送。</p>
+          </section>
+          <section v-else class="ddos-method-detail ddos-empty">选择左侧方法查看参数</section>
+        </div>
+      </aside>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { api } from '../../api'
 
 const nodes = ref([])
@@ -97,6 +188,26 @@ const err = ref('')
 const showForm = ref(false)
 const detail = ref('')
 const detailName = ref('')
+const methodsNode = ref(null)
+const methodQuery = ref('')
+const methodCategory = ref('')
+const selectedMethodId = ref('')
+const methodSpecs = computed(() => (methodsNode.value && methodsNode.value.ddos && methodsNode.value.ddos.method_specs) || [])
+const methodCategories = computed(() => [...new Set(methodSpecs.value.map((x) => x.category).filter(Boolean))].sort())
+const filteredMethods = computed(() => {
+  const q = methodQuery.value.toLowerCase()
+  return methodSpecs.value.filter((sp) => {
+    if (methodCategory.value && sp.category !== methodCategory.value) return false
+    if (!q) return true
+    return [sp.id, sp.name, sp.category, sp.target_kind, sp.unit].some((v) => String(v || '').toLowerCase().includes(q))
+  })
+})
+const selectedMethod = computed(() => methodSpecs.value.find((sp) => sp.id === selectedMethodId.value) || null)
+const unavailableMethodMap = computed(() => {
+  const out = {}
+  for (const x of ((methodsNode.value && methodsNode.value.ddos && methodsNode.value.ddos.unavailable_methods) || [])) out[x.id] = x.reason || 'unavailable'
+  return out
+})
 const sshOut = ref('')
 const trainNode = ref('')
 const trainState = ref(null)
@@ -113,11 +224,29 @@ const dsCaption = ref('')
 const dsFiles = ref(null)
 const dsMsg = ref('')
 let trainTimer = null
+const rolesText = ref('')
+const tagsText = ref('')
+const methodsText = ref('http_get,http_post,udp_flood,tcp_connect')
 const form = reactive({
-  name: 'f', host: '192.168.2.143', port: 8000, group: 'internal',
+  id: '', name: 'f', host: '192.168.2.143', port: 8000, group: 'internal',
   token: '', ssh_user: 'f', ssh_password: '', publish: false, enabled: true,
-  mac: '',
+  mac: '', weight: 1, region: '', tags: [],
+  ddos: { enabled: false, methods: ['http_get', 'http_post', 'udp_flood', 'tcp_connect'], max_concurrency: 64, max_pps: 0, max_duration_sec: 300, max_jobs: 4 },
 })
+function splitList(s) { return String(s || '').split(',').map((x) => x.trim()).filter(Boolean) }
+function edit(n) {
+  Object.assign(form, {
+    id: n.id || '', name: n.name || '', host: n.host || '', port: n.port || 8000,
+    group: n.group || '', token: '', ssh_user: n.ssh_user || '', ssh_password: '',
+    publish: !!n.publish, enabled: !!n.enabled, mac: n.mac || '', weight: n.weight || 1,
+    region: n.region || '', tags: n.tags || [],
+    ddos: { enabled: false, methods: ['http_get', 'http_post', 'udp_flood', 'tcp_connect'], max_concurrency: 64, max_pps: 0, max_duration_sec: 300, max_jobs: 4, ...(n.ddos || {}) },
+  })
+  rolesText.value = (n.roles || []).join(',')
+  tagsText.value = (n.tags || []).join(',')
+  methodsText.value = ((n.ddos && n.ddos.methods) || ['http_get', 'http_post', 'udp_flood', 'tcp_connect']).join(',')
+  showForm.value = true
+}
 
 async function load() {
   err.value = ''
@@ -131,8 +260,13 @@ async function save() {
   if (!form.name || !form.host) { err.value = '名称和地址必填'; return }
   busy.value = true
   try {
-    await api.nodeSave({ ...form })
+    const payload = { ...form, roles: splitList(rolesText.value), tags: splitList(tagsText.value), ddos: { ...form.ddos, methods: splitList(methodsText.value) } }
+    if (payload.ddos && !payload.ddos.enabled && payload.capabilities && !payload.capabilities.includes('ddos')) {
+      // keep explicit capabilities supplied by install flow; DDoS is appended by backend only when enabled
+    }
+    await api.nodeSave(payload)
     showForm.value = false
+    form.id = ''
     form.token = ''
     form.ssh_password = ''
     await load()
@@ -218,6 +352,50 @@ async function remove(n) {
 
 function statusText(s) {
   return s === 'online' ? '在线' : s === 'offline' ? '离线' : '未检测'
+}
+function ddosCaps(n) {
+  const c = (n.ddos && n.ddos.caps) || {}
+  const out = []
+  if (c.http) out.push('HTTP')
+  if (c.tls) out.push('TLS')
+  if (c.http2) out.push('HTTP/2')
+  if (c.http3) out.push('HTTP/3')
+  if (c.quic) out.push('QUIC')
+  if (c.raw_socket) out.push('RAW')
+  if (c.can_spoof_source) out.push('SPOOF')
+  if (c.ipv6) out.push('IPv6')
+  if (c.ipv6_raw) out.push('IPv6-RAW')
+  if (c.ipv6_raw_hdrincl) out.push('IPv6-HDRINCL')
+  if (c.l2_access) out.push('L2')
+  return out
+}
+function openMethods(n) {
+  methodsNode.value = n
+  methodQuery.value = ''
+  methodCategory.value = ''
+  const specs = (n.ddos && n.ddos.method_specs) || []
+  selectedMethodId.value = specs.length ? specs[0].id : ''
+}
+function methodUnavailable(sp) {
+  return unavailableMethodMap.value[sp.id] || ''
+}
+function schemaRows(sp) {
+  return Object.entries((sp && sp.params_schema) || {}).map(([key, raw]) => {
+    const f = raw || {}
+    const constraints = []
+    if (Array.isArray(f.enum) && f.enum.length) constraints.push('enum: ' + f.enum.join(' | '))
+    if (f.min !== undefined && f.min !== null) constraints.push('min ' + f.min)
+    if (f.max !== undefined && f.max !== null) constraints.push('max ' + f.max)
+    let defaultValue = '-'
+    if (f.default !== undefined) {
+      if (typeof f.default === 'string') defaultValue = f.default === '' ? '""' : f.default
+      else defaultValue = JSON.stringify(f.default)
+    }
+    return {
+      key, type: f.type || '-', required: !!f.required, description: f.description || '',
+      constraints: constraints.join(', '), defaultValue,
+    }
+  })
 }
 function timeText(ts) {
   const d = new Date(ts * 1000)
@@ -358,6 +536,8 @@ onMounted(load)
 .node-badge.online { color: var(--success, #2f9e44); border-color: var(--success, #2f9e44); }
 .node-badge.offline { color: var(--danger); border-color: var(--danger); }
 .node-badge.warn { color: var(--warning, #d9480f); border-color: var(--warning, #d9480f); }
+.node-badge.local, .node-badge.panel { color: var(--accent); border-color: var(--accent); }
+.node-badge.ddos { color: #a855f7; border-color: #a855f7; }
 .node-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 7px 0; margin: 4px 0 8px; }
 .node-facts div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .node-facts span { font-size: 10px; color: var(--text-muted); }
@@ -369,6 +549,47 @@ onMounted(load)
 .np-drawer { width: min(640px, 94vw); height: 100%; background: var(--bg, #11151c); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
 .np-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
 .np-drawer pre { flex: 1; margin: 0; padding: 12px; overflow: auto; font-size: 11px; line-height: 1.55; }
+.ddos-drawer { width: min(1040px, 97vw); }
+.ddos-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 11px; }
+.ddos-meta div { display: flex; gap: 8px; min-width: 0; }
+.ddos-meta span { color: var(--text-muted); flex: 0 0 64px; }
+.ddos-meta b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ddos-filters { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+.ddos-filters input, .ddos-filters select { height: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; color: var(--text); padding: 4px 8px; font-size: 12px; }
+.ddos-filters input { flex: 1; min-width: 0; }
+.ddos-filters input:focus, .ddos-filters select:focus { outline: none; border-color: var(--accent); }
+.ddos-method-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+.ddos-method-list { overflow: auto; border-right: 1px solid var(--border); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.ddos-method-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--text); padding: 7px 8px; cursor: pointer; }
+.ddos-method-item:hover { background: var(--surface-2); }
+.ddos-method-item.active { background: var(--surface-2); border-color: var(--accent); }
+.ddos-method-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ddos-method-name b { font-size: 11px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ddos-method-name code { font-family: var(--font-mono); font-size: 9px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ddos-method-tags { display: flex; gap: 3px; flex: 0 0 auto; }
+.ddos-method-tags em { font-style: normal; font-size: 9px; border: 1px solid var(--border); border-radius: 8px; padding: 0 4px; color: var(--text-muted); }
+.ddos-method-tags em.warn { color: var(--warning, #d9480f); border-color: var(--warning, #d9480f); }
+.ddos-method-detail { overflow: auto; padding: 12px 14px; font-size: 12px; }
+.ddos-method-detail h3 { margin: 0 0 2px; font-size: 15px; }
+.ddos-method-detail h4 { margin: 14px 0 6px; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.ddos-id { font-family: var(--font-mono); color: var(--text-muted); font-size: 11px; }
+.ddos-detail-badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.ddos-detail-badges span { font-size: 10px; border: 1px solid var(--border); border-radius: 9px; padding: 1px 6px; color: var(--text-muted); }
+.ddos-detail-badges span.warn { color: var(--warning, #d9480f); border-color: var(--warning, #d9480f); }
+.ddos-reason { background: var(--danger-soft, rgba(245,83,79,.12)); border: 1px solid var(--danger); color: var(--danger); border-radius: 6px; padding: 7px 9px; margin: 8px 0; }
+.ddos-desc { color: var(--text-muted); line-height: 1.6; margin: 8px 0; }
+.ddos-req-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.ddos-req-list span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 2px 6px; font-family: var(--font-mono); font-size: 10px; }
+.ddos-schema-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; }
+.ddos-schema-table th { text-align: left; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid var(--border); padding: 5px 6px; }
+.ddos-schema-table td { border-bottom: 1px solid var(--border); padding: 6px; vertical-align: top; overflow-wrap: anywhere; }
+.ddos-schema-table th:nth-child(1) { width: 29%; } .ddos-schema-table th:nth-child(2) { width: 10%; } .ddos-schema-table th:nth-child(3) { width: 14%; } .ddos-schema-table th:nth-child(4) { width: 17%; } .ddos-schema-table th:nth-child(5) { width: 30%; }
+.ddos-schema-table code { font-family: var(--font-mono); font-size: 10px; color: var(--text); }
+.ddos-default { font-family: var(--font-mono); font-size: 10px; color: var(--accent); white-space: pre-wrap; }
+.ddos-required { display: inline-block; margin-left: 5px; color: var(--danger); font-size: 9px; border: 1px solid var(--danger); border-radius: 3px; padding: 0 3px; }
+.ddos-empty { color: var(--text-muted); padding: 16px; text-align: center; font-size: 12px; }
+.ddos-footnote { margin: 16px 0 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 10px; }
+@media (max-width: 760px) { .ddos-method-layout { grid-template-columns: 1fr; } .ddos-method-list { max-height: 210px; border-right: 0; border-bottom: 1px solid var(--border); } .ddos-meta { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .node-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .nodes-page { padding: 10px 12px 20px; } .node-form-grid { grid-template-columns: 1fr; } .np-field.span2 { grid-column: span 1; } .node-grid { grid-template-columns: 1fr; } }
 </style>

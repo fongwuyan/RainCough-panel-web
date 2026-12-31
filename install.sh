@@ -933,6 +933,11 @@ User=$RUN_USER
 Group=$RUN_GROUP
 WorkingDirectory=$APP_DIR
 Environment=RC_DATA_DIR=$APP_DIR/data
+Environment=RC_SELF_NODE_HOST=127.0.0.1
+Environment=RC_DDOS_ENABLE_RAW=0
+Environment=RC_DDOS_ENABLE_SPOOF=0
+Environment=RC_DDOS_ENABLE_L2=0
+Environment=RC_DDOS_ENABLE_RESOURCE=0
 Environment=RC_PLUGINS_DIR=$APP_DIR/plugins
 Environment=RC_UDS_DIR=/run/raincough
 ExecStart=$APP_DIR/raincough -port $PORT

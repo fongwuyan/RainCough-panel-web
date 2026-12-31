@@ -752,6 +752,12 @@ func (m *Manager) Middleware(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 			return
 		}
+		// /api/ddos/* uses its own X-RC-Key check in the handler; it must not
+		// accept a panel session as a substitute for the integration key.
+		if strings.HasPrefix(r.URL.Path, "/api/ddos/") {
+			next.ServeHTTP(w, r)
+			return
+		}
 		// API: 必须 session 或有效面板 Token
 		if strings.HasPrefix(r.URL.Path, "/api/") {
 			if m.tokenCheck != nil && m.tokenCheck(r) {

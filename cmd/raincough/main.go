@@ -26,6 +26,7 @@ import (
 	"raincough/internal/auth"
 	"raincough/internal/config"
 	"raincough/internal/core"
+	"raincough/internal/ddos"
 	"raincough/internal/legacy"
 	"raincough/internal/pluginrt"
 	"raincough/internal/pluginx"
@@ -34,10 +35,15 @@ import (
 )
 
 type server struct {
-	cfg *config.Config
-	sd  *shared.Shared
-	sup *supervisor.Supervisor
-	ext *extensionManager
+	cfg         *config.Config
+	sd          *shared.Shared
+	sup         *supervisor.Supervisor
+	ext         *extensionManager
+	selfPort    int
+	ddos        *ddos.Manager
+	ddosMu      sync.Mutex
+	ddosAttacks map[string]*panelAttack
+	ddosHistory []panelAttackSummary
 }
 
 // globalPX 接口库 v4 运行时(插件自注册/接口总线/健康诊断)。
@@ -336,7 +342,13 @@ func main() {
 	globalWSH = core.NewWSHistory(filepath.Join(cfg.DataDir, "workspace-history.ndjson"))
 	globalWSH.Start(sysMon)
 
-	s := &server{cfg: cfg, sd: sd, sup: globalSUP}
+	s := &server{cfg: cfg, sd: sd, sup: globalSUP, selfPort: *port,
+		ddos:        ddos.NewManager(ddos.Limits{MaxConcurrency: 64, MaxDurationSec: 300, MaxJobs: 4}),
+		ddosAttacks: make(map[string]*panelAttack)}
+	if err := s.ensureSelfNode(*port); err != nil {
+		log.Printf("[ddos] 本机节点注册失败(继续启动): %v", err)
+	}
+	s.loadDDoSHistory()
 	s.ext = newExtensionManager(s)
 	s.startScheduler()
 	// 上次更新已应用且当前就跑在那个版本上 → 重启已生效, 清掉"待重启"标记。
@@ -383,6 +395,9 @@ func main() {
 	go func() {
 		<-sig
 		close(taskCleanupStop)
+		if s.ddos != nil {
+			s.ddos.StopAll()
+		}
 		if s.ext != nil {
 			s.ext.stopAll()
 		}
@@ -449,6 +464,15 @@ func (s *server) routes(mux *http.ServeMux) {
 	mux.HandleFunc("/api/node-datasets/upload", s.handleNodeDatasetUpload)
 	mux.HandleFunc("/api/node-datasets/caption", s.handleNodeDatasetCaption)
 	mux.HandleFunc("/api/node-datasets/delete", s.handleNodeDatasetDelete)
+
+	// ---- DDoS 控制面(FRTool 使用 X-RC-Key；节点管理仍 session-only) ----
+	mux.HandleFunc("/api/ddos/nodes", s.handleDDoSNodes)
+	mux.HandleFunc("/api/ddos/methods", s.handleDDoSMethods)
+	mux.HandleFunc("/api/ddos/jobs", s.handleDDoSJobs)
+	mux.HandleFunc("/api/ddos/jobs/", s.handleDDoSJobSub)
+	mux.HandleFunc("/api/ddos/history", s.handleDDoSHistory)
+	// ---- 本机节点端点(独立 Bearer node token，不走 session) ----
+	mux.HandleFunc("/node/v1/", s.handleNodeV1)
 
 	// ---- 终端 ----
 	mux.HandleFunc("/api/terminal/open", s.handleTermOpen)

@@ -7,6 +7,7 @@ import PluginHub from './components/plugins/PluginHub.vue'
 import FmMain from './components/filemanager/FmMain.vue'
 import Tasks from './components/tasks/Tasks.vue'
 import Nodes from './components/nodes/Nodes.vue'
+import DdosConsole from './components/ddos/DdosConsole.vue'
 import Interfaces from './components/interfaces/Interfaces.vue'
 import Health from './components/health/Health.vue'
 import Audit from './components/audit/Audit.vue'
@@ -34,6 +35,7 @@ const router = createRouter({
     { path: '/terminal', name: 'terminal', component: Terminal },
     { path: '/tasks', name: 'tasks', component: Tasks },
     { path: '/nodes', name: 'nodes', component: Nodes },
+    { path: '/ddos', name: 'ddos', component: DdosConsole },
     { path: '/interfaces', name: 'interfaces', component: Interfaces },
     { path: '/health', name: 'health', component: Health },
     { path: '/audit', name: 'audit', component: Audit },
