@@ -7,7 +7,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"net"
 	"net/http"
 	"os"
 	"os/exec"
@@ -327,11 +326,16 @@ func (s *server) handleNodePower(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, 400, map[string]interface{}{"error": "节点未配置 MAC，无法 Wake-on-LAN"})
 			return
 		}
-		if err := sendWOL(n.MAC); err != nil {
+		result, err := sendWOL(n.MAC, n.Host)
+		if err != nil {
 			writeJSON(w, 500, map[string]interface{}{"error": err.Error()})
 			return
 		}
-		writeJSON(w, 200, map[string]interface{}{"ok": true, "message": "已发送 Wake-on-LAN 魔术包"})
+		writeJSON(w, 200, map[string]interface{}{
+			"ok":      true,
+			"message": fmt.Sprintf("已向 %s 发送 %d 个 Wake-on-LAN 魔术包（目标机需启用 WOL）", strings.Join(result.Targets, ", "), result.PacketsSent),
+			"wol":     result,
+		})
 		return
 	case "shutdown", "reboot":
 		if n.SSHUser == "" || n.SSHPassword == "" {
@@ -377,34 +381,6 @@ func (s *server) handleNodePower(w http.ResponseWriter, r *http.Request) {
 	default:
 		writeJSON(w, 400, map[string]interface{}{"error": "action 必须是 shutdown/reboot/poweron"})
 	}
-}
-
-func sendWOL(mac string) error {
-	raw := strings.NewReplacer(":", "", "-", "", ".", "", " ", "").Replace(strings.TrimSpace(mac))
-	if len(raw) != 12 {
-		return fmt.Errorf("MAC 格式错误: %s", mac)
-	}
-	b, err := hex.DecodeString(raw)
-	if err != nil || len(b) != 6 {
-		return fmt.Errorf("MAC 格式错误: %s", mac)
-	}
-	packet := make([]byte, 6+16*6)
-	for i := 0; i < 6; i++ {
-		packet[i] = 0xff
-	}
-	for i := 0; i < 16; i++ {
-		copy(packet[6+i*6:], b)
-	}
-	for _, port := range []int{9, 7} {
-		conn, err := net.DialUDP("udp4", nil, &net.UDPAddr{IP: net.IPv4bcast, Port: port})
-		if err != nil {
-			continue
-		}
-		_ = conn.SetWriteDeadline(time.Now().Add(2 * time.Second))
-		_, _ = conn.Write(packet)
-		_ = conn.Close()
-	}
-	return nil
 }
 
 func (s *server) handleNodes(w http.ResponseWriter, r *http.Request) {

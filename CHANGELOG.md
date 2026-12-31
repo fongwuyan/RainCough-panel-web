@@ -4,6 +4,27 @@
 每个版本一个 git tag（`vX.Y.Z`），并发布同名 Release，资产为 `raincough-linux-x86_64-<版本>.tar.gz`。
 每个版本有独立安装命令（见 README / releases.json）。
 
+## v1.0.6 — 2026-12-31
+
+**主题：节点 Wake-on-LAN「开机」修复**
+
+### 修复
+
+- 开机魔术包优先发送到节点同网段的定向广播地址（例如 `192.168.2.255`），不再只依赖多网卡主机上常被丢弃或选错网卡的 `255.255.255.255`
+- 绑定节点所在网段的本地IPv4地址，向UDP 9与7端口各重复发送2次标准102字节魔术包
+- 全部发送失败时返回HTTP 500和真实错误，不再忽略写入错误后假报「已发送」
+- `/api/nodes/power` 的 `poweron` 响应新增 `wol.targets`、`wol.packets_sent`、`wol.note`，界面显示实际发送目标
+- 新增MAC格式、定向广播选择、受限广播回退、重复发包实际UDP接收测试
+
+### 注意
+
+- 面板只能发出魔术包；目标机必须启用主板BIOS/UEFI与网卡WOL，正常关机并保持待机供电。面板显示已发送不等于硬件保证唤醒。
+
+### 版本
+
+- `VERSION` / `internal/config/config.go` / `web/package.json` / `install.sh` 同步 `1.0.6`
+- `releases.json` 加入 v1.0.6 官方更新条目
+
 ## v1.0.5 — 2026-12-31
 
 **主题：DDoS 126 方法扩展正式发布**
