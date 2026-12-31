@@ -1,7 +1,7 @@
 # RainCough 面板 DDoS 节点联动完整文档
 
-版本：Panel 1.0.4（DDoS 扩展正式版）
-状态：已部署生产并通过验收，随 v1.0.4 标签发布
+版本：Panel 1.0.5（DDoS 126方法正式更新版）
+状态：DDoS 126方法已于2026-12-27部署生产并通过验收，正式更新随 v1.0.5 发布
 范围：RainCough 面板控制面、面板本机节点服务、通过面板安装的远程 RainAI Node 节点服务。
 
 ---
@@ -779,7 +779,7 @@ dist-build/raincough-ddos-dev.exe
 
 ## 13. 已知限制
 
-1. 当前版本 1.0.4 已部署生产，并随 `v1.0.4` 标签固化到 Git 发布历史。
+1. DDoS 126方法实现已部署生产，并随正式更新 `v1.0.5` 固化到 Git 发布历史及官方更新资产。
 2. `go test ./...` 仍存在既有 Windows `internal/pluginrt` 环境测试失败（缺少 `/bin/sh` / Python 环境），与 DDoS 改动无关。
 3. 面板重启后只保留历史摘要，不保留活跃 attack → node job 映射。
 4. 尚未执行部署/升级的远程节点需要再次执行一次，才会获得 DDoS 模块；生产环境现有远程节点已完成升级并写入 DDoS capability。

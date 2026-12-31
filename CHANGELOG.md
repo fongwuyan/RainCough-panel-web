@@ -4,6 +4,36 @@
 每个版本一个 git tag（`vX.Y.Z`），并发布同名 Release，资产为 `raincough-linux-x86_64-<版本>.tar.gz`。
 每个版本有独立安装命令（见 README / releases.json）。
 
+## v1.0.5 — 2026-12-31
+
+**主题：DDoS 126 方法扩展正式发布**
+
+### 新增：DDoS 引擎
+
+- 注册表扩展至126个方法：反射放大、L2/路由控制面、IPv6完整扩展头、IPv4分片/重叠、HTTP/2/HTTP/3、gRPC、IKEv2、TLS慢握手与客户端重协商等
+- 新增 `grpc_stream_flood`、`tls_renegotiation_flood`、`tcp_synack_flood`、`tcp_persist_flood`、`ip_option_flood`、`land_attack`、`ipsec_sa_exhaust`
+- Go/Python参数Schema嵌入与严格一致性测试；具备pyOpenSSL的Python节点声明126项，面板本地Go节点声明125项（Go标准库不主动发起TLS重协商）
+- Go面板本机节点、远程RainAI Node任务API、能力探测、真实任务统计与节点元数据同步
+
+### 新增：RainCough 自有 DDoS 控制台
+
+- 新增 `/ddos` 页面：方法搜索与分类、Schema动态参数、节点选择、反射向量编辑
+- 支持任务下发、每秒状态轮询、聚合与节点明细、停止任务、历史摘要
+- `/api/ddos/*` 使用独立 `X-RC-Key`；`/node/v1/*` 使用节点Bearer token；节点管理继续session鉴权
+- `/api/ddos/methods` 聚合所有在线节点能力，远程Python专属方法可从控制台选择
+
+### 修复与改进
+
+- IPsec IKEv2高频发送复用UDP socket，避免临时端口耗尽与超时
+- 修复Python节点任务状态 `_status` 访问不存在 `unit` 字段的问题
+- 正式发布资产补齐 `CHANGELOG.md`、`releases.json` 与版本内嵌的 `install.sh`
+
+### 版本
+
+- `VERSION` / `internal/config/config.go` / `web/package.json` / `install.sh` 同步 `1.0.5`
+- `releases.json` 加入官方更新版本 v1.0.5
+- 生产面板与远程Python节点已部署并验收126方法引擎；正式Release资产由本版本重新打包
+
 ## v1.0.3 — 2026-11-28
 
 **主题：扩展系统**
